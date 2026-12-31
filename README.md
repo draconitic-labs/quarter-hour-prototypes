@@ -1,4 +1,8 @@
+# Quarter Hour Prototypes
+
 The bots that came before [Harvest](https://github.com/draconitic-labs/quarter-hour-bot), all for Kalshi's 15-minute crypto markets. Each folder is a separate program with its own idea about when to be on YES and when to be on NO.
+
+They're part of [Quarter Hour](https://flintglade.com/quarter-hour/), a free set of software and recordings for these markets.
 
 | Folder | Coin | Idea |
 |---|---|---|
