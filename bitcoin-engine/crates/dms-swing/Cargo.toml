@@ -1,0 +1,11 @@
+[package]
+name = "dms-swing"
+version = "0.1.0"
+edition = "2021"
+description = "Swing Core: the always-in, two-sided decision engine."
+
+[dependencies]
+# Intentionally empty. Pure-std, deterministic, replay-identical.
+
+[lints.rust]
+unsafe_code = "forbid"

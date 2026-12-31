@@ -1,0 +1,2 @@
+<script lang="ts">import type{ScaleContribution}from'./types';let{scales}:{scales:ScaleContribution[]}=$props();</script>
+<div class="scale-ribbon">{#each scales as scale}<div class:up={scale.direction==='rising'} class:down={scale.direction==='falling'}><span>{scale.name}</span><strong>{scale.leg_state.replaceAll('_',' ').toUpperCase()}</strong><i style={`--fill:${Math.round(Math.max(scale.continuation,scale.exhaustion)*100)}%`}></i></div>{/each}</div>

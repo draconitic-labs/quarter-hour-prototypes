@@ -1,0 +1,675 @@
+# NON-PRODUCTION SKELETON CONFIGURATION
+# Every numeric control below is an unvalidated skeleton placeholder unless a later approved build phase binds it to exact venue metadata, a versioned empirical artifact, or an external operator input.
+# Scale windows/weights, urgency weights, intervals, timeouts, increments, offsets, and thresholds are not production doctrine, capital limits, validated parameters, or inferred operator authorization.
+# All sources remain disabled; this file does not authorize network or live activity.
+
+[identity]
+bot_id = "hype-dual-momentum-fifteen-minute"
+asset = "HYPE"
+series_ticker = "KXHYPE15M"
+expected_benchmark_product = "HYPEUSD_RTI"
+blueprint_path = "02-HYPE-Dual-Momentum-Bot-Realignment-Design.md"
+source_atlas_path = "docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md"
+
+[operation]
+central_event_capacity = 65536
+decision_interval_ms = 25
+market_discovery_interval_ms = 1000
+reconnect_min_ms = 250
+reconnect_max_ms = 10000
+reconcile_interval_ms = 1000
+kill_file = "state/KILL"
+
+[control]
+baseline_urgency = "0.10"
+evidence_slope = "1.25"
+turn_urgency_weight = "0.35"
+resumed_continuation_weight = "0.55"
+remaining_runway_weight = "0.15"
+friction_weight = "0.25"
+# Unused skeleton field; do not treat as active policy or wire it during cleanup.
+stop_flip_rate = "0.80"
+scale_windows_ms = [250, 1000, 3000, 10000, 30000]
+scale_weights = ["0.28", "0.24", "0.20", "0.16", "0.12"]
+specialist_weight_scale = "1.0"
+
+[execution]
+paper_mode = true
+# Unused skeleton field; do not treat as active policy or wire it during cleanup.
+default_limit_offset_dollars = "0.01"
+taker_urgency_threshold = "0.70"
+cancel_after_ms = 1500
+order_ack_timeout_ms = 2000
+position_unknown_timeout_ms = 5000
+quantity_increment = "0.01"
+price_increment_dollars = "0.01"
+
+[recorder]
+enabled = true
+path = "state/hype-events.jsonl"
+channel_capacity = 65536
+flush_interval_ms = 250
+
+[[sources]]
+id = "kalshi_market_discovery"
+enabled = false
+priority = "critical"
+roles = ["kalshi_market"]
+normalization_profile = "kalshi_market"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Discover the exact active market ticker, event, open and close times, live rule text, strike, and lifecycle generation."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "kalshi_orderbook"
+enabled = false
+priority = "critical"
+roles = ["kalshi_market"]
+normalization_profile = "kalshi_book"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Maintain the exact-ticker Kalshi order-book snapshot and sequence-bearing deltas for both contract sides."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "kalshi_trades"
+enabled = false
+priority = "protected"
+roles = ["kalshi_market"]
+normalization_profile = "kalshi_trade"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Preserve every Kalshi trade print and aggressor inference available from the official stream."
+
+[sources.queue]
+max_events = 8192
+max_causal_age_ms = 1000
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "kalshi_private_orders"
+enabled = false
+priority = "critical"
+roles = ["kalshi_account"]
+normalization_profile = "kalshi_own_order"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Maintain authoritative own-order acknowledgements, amendments, cancels, rejections, and unknown dispositions."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "kalshi_private_fills"
+enabled = false
+priority = "critical"
+roles = ["kalshi_account"]
+normalization_profile = "kalshi_fill"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Maintain authoritative private fills with fixed-point price, quantity, and fee fields."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "kalshi_positions"
+enabled = false
+priority = "critical"
+roles = ["kalshi_account"]
+normalization_profile = "kalshi_position"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Reconcile authoritative signed YES or NO exposure for the exact market."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "kalshi_fee_price_grid"
+enabled = false
+priority = "critical"
+roles = ["kalshi_account", "kalshi_market"]
+normalization_profile = "kalshi_fee_grid"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Snapshot the current fee metadata, price increment, quantity increment, and order constraints."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "kalshi_cfbenchmarks_value"
+enabled = false
+priority = "critical"
+roles = ["official_benchmark"]
+normalization_profile = "kalshi_cfbenchmarks_value"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Receive the official settlement-aligned benchmark values, sequence, source time, trailing average, and quarter-hour accumulator."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "independent_probability_market"
+enabled = false
+priority = "protected"
+roles = ["independent_probability"]
+normalization_profile = "independent_probability"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Represent a separately formed probability path only after a current documented or positively observed market is bound."
+
+[sources.queue]
+max_events = 8192
+max_causal_age_ms = 1000
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "cf_bitstamp_hype_usd"
+enabled = false
+priority = "critical"
+roles = ["constituent_book"]
+normalization_profile = "bitstamp_depth"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Bitstamp HYPE United States dollar constituent order book."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "cf_coinbase_hype_usd"
+enabled = false
+priority = "critical"
+roles = ["constituent_book"]
+normalization_profile = "coinbase_depth"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Coinbase Exchange HYPE United States dollar constituent order book."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "cf_kraken_hype_usd"
+enabled = false
+priority = "critical"
+roles = ["constituent_book"]
+normalization_profile = "kraken_depth"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Kraken HYPE United States dollar constituent order book."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "hyperliquid_hype_spot"
+enabled = false
+priority = "critical"
+roles = ["native_protocol", "price_discovery_leader"]
+normalization_profile = "hyperliquid_market"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Native Hyperliquid HYPE spot book, trades, and active-asset context."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "hyperliquid_hype_perpetual"
+enabled = false
+priority = "critical"
+roles = ["derivatives", "price_discovery_leader"]
+normalization_profile = "hyperliquid_market"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Native Hyperliquid HYPE perpetual book, trades, funding, open interest, and mark state."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"
+
+[[sources]]
+id = "hyperliquid_liquidations"
+enabled = false
+priority = "protected"
+roles = ["derivatives", "native_protocol"]
+normalization_profile = "hyperliquid_liquidation"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Hyperliquid liquidation and backstop-liquidity events."
+
+[sources.queue]
+max_events = 8192
+max_causal_age_ms = 1000
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "hyperliquid_info"
+enabled = false
+priority = "replaceable"
+roles = ["native_protocol"]
+normalization_profile = "hyperliquid_info"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Hyperliquid information endpoint snapshots for asset, margin, funding, and open-interest context."
+
+[sources.queue]
+max_events = 2048
+max_causal_age_ms = 2000
+warn_fraction = "0.75"
+coalesce_latest = true
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "hypercore_blocks"
+enabled = false
+priority = "protected"
+roles = ["native_chain", "native_protocol"]
+normalization_profile = "hypercore_block"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. HyperCore block and matching-layer state."
+
+[sources.queue]
+max_events = 8192
+max_causal_age_ms = 1000
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "hyperevm_state"
+enabled = false
+priority = "protected"
+roles = ["native_chain"]
+normalization_profile = "hyperevm"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. HyperEVM block, transaction, contract, and gas state relevant to HYPE."
+
+[sources.queue]
+max_events = 8192
+max_causal_age_ms = 1000
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "hype_staking_state"
+enabled = false
+priority = "replaceable"
+roles = ["native_protocol"]
+normalization_profile = "hype_staking"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. HYPE staking delegation, lock, unlock, and reward state."
+
+[sources.queue]
+max_events = 2048
+max_causal_age_ms = 2000
+warn_fraction = "0.75"
+coalesce_latest = true
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "hyperliquid_bridge_state"
+enabled = false
+priority = "protected"
+roles = ["native_protocol"]
+normalization_profile = "hyperliquid_bridge"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Bridge deposits, withdrawals, pending state, and inventory movement."
+
+[sources.queue]
+max_events = 8192
+max_causal_age_ms = 1000
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "centralized_hype_derivatives"
+enabled = false
+priority = "protected"
+roles = ["derivatives", "price_discovery_leader"]
+normalization_profile = "centralized_derivatives"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Additional centralized-exchange HYPE derivatives discovery after exact market support is confirmed."
+
+[sources.queue]
+max_events = 8192
+max_causal_age_ms = 1000
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "pyth_hype_oracle"
+enabled = false
+priority = "replaceable"
+roles = ["oracle"]
+normalization_profile = "pyth_price"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Pyth HYPE price, confidence, publisher, and publication state."
+
+[sources.queue]
+max_events = 2048
+max_causal_age_ms = 2000
+warn_fraction = "0.75"
+coalesce_latest = true
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "chainlink_hype_oracle"
+enabled = false
+priority = "replaceable"
+roles = ["oracle"]
+normalization_profile = "chainlink_price"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Chainlink HYPE feed state when a current supported feed is positively established."
+
+[sources.queue]
+max_events = 2048
+max_causal_age_ms = 2000
+warn_fraction = "0.75"
+coalesce_latest = true
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "observe_only"
+
+[[sources]]
+id = "hype_identifier_integrity"
+enabled = false
+priority = "critical"
+roles = ["official_benchmark", "context"]
+normalization_profile = "hype_identifier_integrity"
+
+[sources.transport]
+kind = "disabled_placeholder"
+reason = "Bind the current official interface and exact product contract described in docs/05-HYPE-15m-Source-Stream-Construction-Atlas.md. Exact Kalshi rule text, benchmark discovery response, and HYPEUSD_RTI versus UHYPEUSDRTI identifier evidence."
+
+[sources.queue]
+max_events = 16384
+max_causal_age_ms = 500
+warn_fraction = "0.75"
+coalesce_latest = false
+
+[sources.continuity]
+sequence_field = ""
+source_timestamp_field = ""
+exchange_timestamp_field = ""
+checksum_field = ""
+snapshot_recovery_supported = false
+snapshot_url = ""
+gap_policy = "mark_lane_unavailable"

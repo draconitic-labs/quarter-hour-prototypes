@@ -1,0 +1,27 @@
+[package]
+name = "kalshi-manual-swing-observer-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[build-dependencies]
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }
+
+[dependencies]
+anyhow.workspace = true
+market-registry = { path = "../../../crates/market-registry" }
+observer-domain = { path = "../../../crates/observer-domain" }
+observer-runtime = { path = "../../../crates/observer-runtime" }
+parking_lot.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri-bridge = { path = "../../../crates/tauri-bridge" }
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+wisp = { git = "https://github.com/draconitic-labs/wisp" }
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }

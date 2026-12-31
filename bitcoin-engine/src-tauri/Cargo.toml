@@ -1,0 +1,38 @@
+[package]
+name = "bitcoin-flagship"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+description = "Isolated flagship BTC dual-momentum Tauri desktop"
+license = "MIT"
+
+[[bin]]
+name = "bitcoin-flagship"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+anyhow = "1"
+dms-domain = { path = "../crates/dms-domain" }
+dms-service = { path = "../crates/dms-service" }
+dms-ui = { path = "../crates/dms-ui" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2.11.5", features = [] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_precision_loss = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+wildcard_imports = "allow"

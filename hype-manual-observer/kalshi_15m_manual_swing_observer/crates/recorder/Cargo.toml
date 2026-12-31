@@ -1,0 +1,18 @@
+[package]
+name = "recorder"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+observer-domain = { path = "../observer-domain" }
+serde.workspace = true
+serde_json.workspace = true
+source-adapters = { path = "../source-adapters" }
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+rust_decimal.workspace = true
+time.workspace = true

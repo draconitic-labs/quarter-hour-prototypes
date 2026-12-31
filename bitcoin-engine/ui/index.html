@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Dual-Momentum Scalper</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" data-landmark="app-shell">
+    <header class="terminal-header" data-tauri-drag-region data-landmark="header">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div>
+          <p class="eyebrow">BTC / UNIVERSAL TRANSPORT ENGINE</p>
+          <h1>DUAL-MOMENTUM <span>SCALPER</span></h1>
+        </div>
+      </div>
+      <div class="header-market">
+        <p class="eyebrow">INSTANT BTC / USD</p>
+        <div class="price-cluster">
+          <strong id="market-btc-price-header" class="headline-number mono">UNAVAILABLE</strong>
+          <span id="market-btc-delta-header" class="delta-chip mono" hidden>—</span>
+        </div>
+        <span id="market-btc-source-header" class="microcopy mono">AWAITING RUST TELEMETRY</span>
+      </div>
+      <div class="header-facts">
+        <div><span>STRATEGY</span><strong id="hdr-strategy" class="mono">—</strong></div>
+        <div><span>MODE</span><strong id="hdr-mode" class="mono">—</strong></div>
+        <div><span>WINDOW</span><strong id="hdr-window" class="mono">UNAVAILABLE</strong></div>
+        <div><span>LIVE WRITE</span><strong id="hdr-live-write" class="mono">DENIED</strong></div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="operator-open">OPERATOR</button>
+        <button type="button" id="export-action">EXPORT</button>
+        <button type="button" id="maximize-action" aria-label="Maximize or restore" title="Maximize or restore; F11 toggles full screen">&#x25A1;</button>
+        <button type="button" id="quit-action" aria-label="Quit application">×</button>
+      </div>
+      <span id="hdr-title-suffix" class="sr-only">— Dormant</span>
+      <span id="hdr-kill" class="sr-only">CLEAR</span>
+      <span id="dot-gateway" class="sr-only"></span>
+      <span id="dot-coord" class="sr-only"></span>
+    </header>
+
+    <nav class="workspace-tabs" data-landmark="workspace-tabs" role="tablist" aria-label="Workspace views">
+      <button type="button" class="workspace-tab is-active" id="tab-market" role="tab" aria-selected="true" aria-controls="workspace-market" data-workspace-tab="market" title="LIVE PRICES">MARKET</button>
+      <button type="button" class="workspace-tab" id="tab-trade" role="tab" aria-selected="false" aria-controls="workspace-trade" data-workspace-tab="trade" title="EXECUTION">TRADE</button>
+      <button type="button" class="workspace-tab" id="tab-signals" role="tab" aria-selected="false" aria-controls="workspace-signals" data-workspace-tab="signals" title="CAUSAL STATE">SIGNALS</button>
+      <button type="button" class="workspace-tab" id="tab-math" role="tab" aria-selected="false" aria-controls="workspace-math" data-workspace-tab="math" title="LIVE EQUATIONS">MATH</button>
+      <button type="button" class="workspace-tab" id="tab-data" role="tab" aria-selected="false" aria-controls="workspace-data" data-workspace-tab="data" title="LANES / ARTIFACT">DATA</button>
+      <button type="button" class="workspace-tab" id="tab-evidence" role="tab" aria-selected="false" aria-controls="workspace-evidence" data-workspace-tab="evidence" title="AUDIT TRAIL">EVIDENCE</button>
+    </nav>
+
+    <section class="command-rail" aria-label="Bounded lifecycle controls">
+      <div class="rail-state">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>ENGINE</span>
+        <strong id="lifecycle-state" class="mono">DORMANT</strong>
+        <span class="rail-separator">/</span>
+        <span>WRITE</span>
+        <strong id="rail-write-state" class="mono">DENIED</strong>
+      </div>
+      <div class="rail-controls" data-landmark="lifecycle-controls">
+        <button type="button" id="btn-connect">CONNECT / PREFLIGHT</button>
+        <button type="button" id="btn-arm">ARM</button>
+        <button type="button" class="go-live-action" id="btn-start">GO LIVE</button>
+        <button type="button" id="btn-stop">STOP</button>
+        <button type="button" class="kill-action" id="btn-kill">ENGAGE KILL</button>
+      </div>
+    </section>
+
+    <main class="workspace workspace-tab-panel is-active" id="workspace-market" role="tabpanel" aria-labelledby="tab-market" data-landmark="workspace">
+      <section class="market-grid">
+        <article class="panel price-panel span-9">
+          <div class="panel-toolbar">
+            <div>
+              <p class="kicker">BTC / USD · DISPLAY SAMPLER</p>
+              <div class="price-lockup">
+                <strong id="market-btc-price" class="market-price mono">UNAVAILABLE</strong>
+                <span id="market-btc-delta" class="delta-chip mono" hidden>—</span>
+                <span id="market-btc-source" class="source-tag mono">NO SOURCE</span>
+              </div>
+            </div>
+            <div class="toolbar-side">
+              <div class="range-pills" role="group" aria-label="Visible sample window">
+                <button type="button" data-window-samples="60" class="mono">60</button>
+                <button type="button" data-window-samples="120" class="mono">120</button>
+                <button type="button" data-window-samples="240" class="mono is-active">ALL</button>
+              </div>
+              <div class="toolbar-stats">
+                <div><span>VISIBLE LOW</span><strong id="market-btc-low" class="mono">—</strong></div>
+                <div><span>VISIBLE HIGH</span><strong id="market-btc-high" class="mono">—</strong></div>
+                <div><span>LAST UPDATE</span><strong id="market-last-update" class="mono">—</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-frame chart-frame-hero">
+            <canvas id="btc-price-chart" role="img" aria-label="Recent BTC price telemetry"></canvas>
+            <div class="chart-tooltip mono" id="btc-price-chart-tip" hidden></div>
+            <div class="chart-empty" id="btc-chart-empty">AWAITING LIVE RUST TELEMETRY</div>
+          </div>
+          <div class="chart-footer"><span>UP TO 240 DISPLAY SAMPLES</span><span>UI SAMPLING IS DECOUPLED FROM ENGINE TIMING</span><span>USD</span></div>
+        </article>
+
+        <aside class="market-sidebar span-3">
+          <article class="panel contract-card">
+            <div class="panel-head">
+              <div><p class="kicker">KALSHI CONTRACT</p><h2 id="market-contract">UNSELECTED</h2></div>
+              <span class="state-chip mono" id="market-book-state">NO BOOK</span>
+            </div>
+            <div class="contract-probability">
+              <span>YES MID</span>
+              <strong id="market-kalshi-mid" class="mono">—</strong>
+            </div>
+            <div class="quote-grid">
+              <div><span>YES BID</span><strong id="market-yes-bid" class="mono">—</strong></div>
+              <div><span>YES ASK</span><strong id="market-yes-ask" class="mono">—</strong></div>
+              <div><span>SPREAD</span><strong id="market-kalshi-spread" class="mono">—</strong></div>
+              <div><span>SEQ</span><strong id="market-sequence" class="mono">—</strong></div>
+            </div>
+          </article>
+          <article class="panel source-card">
+            <div class="panel-head"><div><p class="kicker">PRICE WITNESSES</p><h2>SOURCE STATE</h2></div><span id="market-constituents" class="mono">0</span></div>
+            <div class="source-list">
+              <div><span>KALSHI PYTH</span><strong id="source-pyth" class="mono">—</strong></div>
+              <div><span>PUBLIC MESH</span><strong id="source-mesh" class="mono">—</strong></div>
+              <div><span>OFFICIAL RELAY</span><strong id="source-official" class="mono">—</strong></div>
+            </div>
+            <div class="witness-heat">
+              <canvas id="witness-heat-canvas" role="img" aria-label="Witness sample presence over recent display polls"></canvas>
+              <div class="heat-caption"><span>PYTH · MESH · OFFICIAL</span><span>LAST 48 DISPLAY SAMPLES</span></div>
+            </div>
+            <p class="panel-note">The display selects an available witness; the mathematical engine retains source identity and uncertainty.</p>
+          </article>
+        </aside>
+
+        <article class="panel chart-panel span-6">
+          <div class="panel-head"><div><p class="kicker">EXECUTABLE BOOK</p><h2>KALSHI YES MID</h2></div><span class="mono">%</span></div>
+          <div class="chart-frame">
+            <canvas id="kalshi-prob-chart" role="img" aria-label="Recent Kalshi YES midpoint"></canvas>
+            <div class="chart-tooltip mono" id="kalshi-prob-chart-tip" hidden></div>
+            <div class="chart-empty" id="kalshi-chart-empty">AWAITING SYNCHRONIZED BOOK</div>
+          </div>
+        </article>
+        <article class="panel chart-panel span-6">
+          <div class="panel-head"><div><p class="kicker">CONCURRENT WITNESSES</p><h2>BTC SOURCE COMPARISON</h2></div><div class="chart-legend"><span class="legend-a">PYTH</span><span class="legend-b">MESH</span><span class="legend-c">OFFICIAL</span></div></div>
+          <div class="chart-frame">
+            <canvas id="source-price-chart" role="img" aria-label="Recent BTC source price comparison"></canvas>
+            <div class="chart-tooltip mono" id="source-price-chart-tip" hidden></div>
+            <div class="chart-empty" id="source-chart-empty">AWAITING MULTI-SOURCE TELEMETRY</div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-tab-panel" id="workspace-trade" role="tabpanel" aria-labelledby="tab-trade" hidden>
+      <section class="trade-grid">
+        <article class="panel lifecycle-panel span-5" data-landmark="lifecycle">
+          <div class="panel-head"><div><p class="kicker">RUST-OWNED LIFECYCLE</p><h2>LIFECYCLE &amp; AUTHORITY</h2></div><span class="state-chip mono" id="lc-state">—</span></div>
+          <div class="metric-grid metric-grid-3">
+            <div><span>PREREQUISITES</span><strong id="lc-prereq" class="mono">—</strong></div>
+            <div><span>LEASE</span><strong id="lc-lease" class="mono">—</strong></div>
+            <div><span>RECONCILIATION</span><strong id="lc-recon" class="mono">—</strong></div>
+            <div><span>GATEWAY</span><strong id="lc-gateway" class="mono">—</strong></div>
+            <div><span>CREDENTIALS</span><strong id="lc-creds" class="mono">—</strong></div>
+            <div><span>CONNECTED</span><strong id="lc-connected" class="mono">NO</strong></div>
+            <div><span>ARMED</span><strong id="lc-armed" class="mono">NO</strong></div>
+            <div><span>RUNNING</span><strong id="lc-running" class="mono">NO</strong></div>
+            <div><span>NEW RISK</span><strong id="lc-new-risk" class="mono">DENIED</strong></div>
+            <div><span>REDUCTION</span><strong id="lc-reduction" class="mono">DENIED</strong></div>
+            <div><span>WRITES</span><strong id="lc-writes" class="mono">UNATTACHED</strong></div>
+          </div>
+          <p class="panel-note" id="lc-hint">Awaiting Rust snapshot.</p>
+          <p class="panel-note" id="mode-authority-note">Mode authority is Rust-owned.</p>
+        </article>
+
+        <article class="panel position-panel span-7" data-landmark="position">
+          <div class="panel-head"><div><p class="kicker">EXACT FIXED-POINT · PESSIMISTIC PENDING</p><h2>POSITION &amp; CAPITAL</h2></div><span id="pos-ownership" class="mono">—</span></div>
+          <div class="stat-trio">
+            <div><span>YES COUNT</span><strong id="pos-yes" class="mono">0</strong></div>
+            <div><span>NO COUNT</span><strong id="pos-no" class="mono">0</strong></div>
+            <div><span>NET EXPOSURE</span><strong id="pos-net" class="mono">0</strong></div>
+          </div>
+          <div class="capital-body">
+            <div class="capital-metrics metric-grid metric-grid-2">
+              <div><span>PENDING</span><strong id="pos-pending" class="mono">0</strong></div>
+              <div><span>ORDER SCALE Q_op</span><strong id="pos-order-funds-max" class="mono">UNAVAILABLE</strong></div>
+              <div><span>ALLOCATED</span><strong id="pos-capital-allocation" class="mono">UNAVAILABLE</strong></div>
+              <div><span>COMMITTED</span><strong id="pos-capital-committed" class="mono">UNAVAILABLE</strong></div>
+              <div><span>REMAINING</span><strong id="pos-capital-remaining" class="mono">UNAVAILABLE</strong></div>
+              <div><span>CONSERVATIVE P&amp;L</span><strong id="pos-pnl" class="mono">UNAVAILABLE</strong></div>
+            </div>
+            <div class="capital-visual">
+              <span>CAPITAL RING</span>
+              <div class="donut-wrap">
+                <canvas id="capital-donut" role="img" aria-label="Committed versus remaining allocated capital"></canvas>
+                <div class="donut-center"><strong id="capital-donut-center" class="mono">—</strong><span id="capital-donut-caption">UNATTACHED</span></div>
+              </div>
+              <div class="matrix-block">
+                <canvas id="capital-matrix" role="img" aria-label="Capital utilization cell grid"></canvas>
+                <div class="matrix-caption"><span>UTILIZATION</span><span id="capital-matrix-label">—</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="panel-note" id="pos-note">—</p>
+        </article>
+
+        <article class="panel span-6" data-landmark="orders">
+          <div class="panel-head"><div><p class="kicker">DURABLE LEDGER</p><h2>OPEN ORDERS</h2></div><span id="orders-recon" class="mono">—</span></div>
+          <div class="table-board" role="table" aria-label="Open orders">
+            <div class="table-head" role="row"><span>CLIENT ID</span><span>SIDE</span><span>ACTION</span><span>QTY</span><span>LIMIT</span><span>STATE</span></div>
+            <div id="orders-rows" class="table-rows"></div>
+          </div>
+          <p class="panel-note" id="orders-note">—</p>
+        </article>
+        <article class="panel span-6" data-landmark="proposals">
+          <div class="panel-head"><div><p class="kicker">CANONICAL SELECTOR</p><h2>PROPOSAL COMPARISON</h2></div><span id="proposals-selected" class="mono">—</span></div>
+          <div class="table-board proposals-board" role="table" aria-label="Action proposals">
+            <div class="table-head proposals-head" role="row"><span>ACTION</span><span>SIDE</span><span>QTY</span><span>LIMIT</span><span>ENV</span><span>ES</span><span>SEL</span></div>
+            <div id="proposals-rows" class="table-rows"></div>
+          </div>
+          <p class="panel-note" id="proposals-note">—</p>
+        </article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-tab-panel" id="workspace-signals" role="tabpanel" aria-labelledby="tab-signals" hidden>
+      <section class="signals-grid">
+        <article class="panel span-4 signal-hero" data-landmark="dual-momentum">
+          <div class="panel-head"><div><p class="kicker">LOG-ODDS / FISHER GEOMETRY</p><h2>DUAL MOMENTUM</h2></div><span id="dual-valid" class="state-chip mono">—</span></div>
+          <div class="stat-trio">
+            <div><span>SETTLEMENT L*</span><strong id="dual-settle" class="mono">—</strong></div>
+            <div><span>RESIDUAL L</span><strong id="dual-resid" class="mono">—</strong></div>
+            <div><span>FISHER GAP</span><strong id="dual-fisher" class="mono">—</strong></div>
+          </div>
+          <p class="panel-note" id="dual-note">—</p>
+        </article>
+        <article class="panel span-4" data-landmark="causal">
+          <div class="panel-head"><div><p class="kicker">ONE-SIDED STATE</p><h2>CAUSAL EVIDENCE</h2></div></div>
+          <div class="stack-metrics">
+            <div><span>MOMENTUM</span><strong id="causal-mom" class="mono">—</strong></div>
+            <div><span>PHASE</span><strong id="causal-phase" class="mono">—</strong></div>
+            <div><span>RESPONSE</span><strong id="causal-response" class="mono">—</strong></div>
+            <div><span>EXTREMUM</span><strong id="causal-extremum" class="mono">—</strong></div>
+            <div><span>SIGNED AREA</span><strong id="causal-area" class="mono">—</strong></div>
+          </div>
+          <p class="panel-note" id="causal-note">—</p>
+        </article>
+        <article class="panel span-4" data-landmark="uncertainty">
+          <div class="panel-head"><div><p class="kicker">DECOMPOSED VARIANCE</p><h2>UNCERTAINTY</h2></div><span id="unc-total-chip" class="state-chip mono">—</span></div>
+          <div class="capital-visual variance-visual">
+            <div class="donut-wrap">
+              <canvas id="variance-donut" role="img" aria-label="Named variance component shares"></canvas>
+              <div class="donut-center"><strong id="variance-donut-center" class="mono">—</strong><span>TOTAL VARIANCE</span></div>
+            </div>
+            <div class="donut-legend" id="variance-legend">
+              <div><i class="swatch-solid"></i><span>FEED</span><b id="unc-feed" class="mono">—</b></div>
+              <div><i class="swatch-hatch"></i><span>RETRIEVAL</span><b id="unc-retrieval" class="mono">—</b></div>
+              <div><i class="swatch-mid"></i><span>PAIR</span><b id="unc-pair" class="mono">—</b></div>
+              <div><i class="swatch-dim"></i><span>SPACING</span><b id="unc-spacing" class="mono">—</b></div>
+              <div><i class="swatch-solid"></i><span>ACTIVE SET</span><b id="unc-active" class="mono">—</b></div>
+              <div><i class="swatch-mid"></i><span>FORECAST</span><b id="unc-forecast" class="mono">—</b></div>
+            </div>
+          </div>
+          <div class="stack-metrics">
+            <div><span>BENCHMARK FIDELITY</span><strong id="unc-fidelity" class="mono">—</strong></div>
+            <div><span>PREDICTION RESIDUAL</span><strong id="unc-residual" class="mono">—</strong></div>
+            <div><span>TOTAL VARIANCE</span><strong id="unc-total" class="mono">—</strong></div>
+          </div>
+          <p class="panel-note" id="unc-note">—</p>
+        </article>
+
+        <article class="panel span-12 architecture-panel">
+          <div class="panel-head"><div><p class="kicker">RECEIVE-ORDERED THINKING</p><h2>ACTIVE CAUSAL PIPELINE</h2></div><span class="mono">NO RETROSPECTIVE FEATURE PATH</span></div>
+          <div class="signal-pipeline" aria-label="Market evidence processing flow">
+            <div><span>01</span><strong>CONSTITUENT MESH</strong><small>public books / official truth</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>02</span><strong>FAIR STATE</strong><small>settlement / latent odds</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>03</span><strong>CAUSAL TRANSPORT</strong><small>jets / kernel / phase / area</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>04</span><strong>EXTREMUM RACE</strong><small>hazards / explanations / thesis</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>05</span><strong>EXECUTABLE VALUE</strong><small>fees / depth / uncertainty</small></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-tab-panel" id="workspace-math" role="tabpanel" aria-labelledby="tab-math" hidden>
+      <section class="math-grid">
+        <article class="panel span-12 math-status-panel">
+          <div class="panel-head"><div><p class="kicker">LIVE VALUES · RUST-PUBLISHED ONLY</p><h2>MATHEMATICAL STATE</h2></div><span class="state-chip mono" id="math-validity">AWAITING ENGINE</span></div>
+          <div class="math-live-values">
+            <div><span>FAIR LOG-ODDS L*</span><strong id="math-live-fair" class="mono">—</strong></div>
+            <div><span>RESIDUAL Λ</span><strong id="math-live-gap" class="mono">—</strong></div>
+            <div><span>FISHER GAP</span><strong id="math-live-fisher" class="mono">—</strong></div>
+            <div><span>TOTAL VARIANCE</span><strong id="math-live-variance" class="mono">—</strong></div>
+            <div><span>MOMENTUM</span><strong id="math-live-momentum" class="mono">—</strong></div>
+            <div><span>EXTREMUM</span><strong id="math-live-extremum" class="mono">—</strong></div>
+          </div>
+        </article>
+
+        <article class="panel equation-card span-6"><div class="equation-label"><span>01</span><strong>LATENT ODDS / BERNOULLI MAP</strong></div><div class="latex-display" data-latex="p_t^\star=\sigma(L_t^\star),\quad p_t^K=\sigma(L_t^K),\quad \Lambda_t=L_t^\star-L_t^K" data-display="true"></div><p>Two latent levels remain separate: fair settlement odds and the executable market centre.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>02</span><strong>FISHER–RAO COORDINATE</strong></div><div class="latex-display" data-latex="\nu(p)=2\arcsin\sqrt{p},\quad \Lambda_t^{FR}=\nu(p_t^\star)-\nu(p_t^K)" data-display="true"></div><p>Momentum and divergence are measured in the Bernoulli information geometry.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>03</span><strong>FISHER VELOCITY / ACCELERATION</strong></div><div class="latex-display" data-latex="\dot{\nu}=\frac{\dot p}{\sqrt{p(1-p)}},\quad \ddot{\nu}=\frac{\ddot p}{\sqrt{p(1-p)}}-\frac{(1-2p)\dot p^2}{2[p(1-p)]^{3/2}}" data-display="true"></div><p>The curvature correction prevents boundary geometry from masquerading as acceleration.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>04</span><strong>CAUSAL RESPONSE KERNEL</strong></div><div class="latex-display" data-latex="\Delta L_t^K=\sum_{\ell=0}^{m-1}K_\ell\,\Delta L_{t-\ell}^\star+\varepsilon_t" data-display="true"></div><p>Only innovations already received enter the finite response filter.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>05</span><strong>NORMALIZED LMS UPDATE</strong></div><div class="latex-display" data-latex="K_{\ell,t+1}=K_{\ell,t}+\frac{\eta\,\varepsilon_t\,x_{t-\ell}}{\lambda+\sum_j x_{t-j}^2}" data-display="true"></div><p>The hot-path kernel update stays linear in the configured tap count.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>06</span><strong>COMPETING FIRST PASSAGE</strong></div><div class="latex-display" data-latex="S(h)=e^{-h\sum_k\lambda_k},\quad P(J=j,\tau\le h)=\frac{\lambda_j}{\sum_k\lambda_k}\left[1-S(h)\right]" data-display="true"></div><p>Profit, adverse move, driver break, and quote loss share one probability mass.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>07</span><strong>DRIFTED BARRIER HIT</strong></div><div class="latex-display" data-latex="P\!\left(\max_{0\le t\le T}X_t\ge b\right)=\Phi\!\left(\frac{\mu T-b}{\sigma\sqrt T}\right)+e^{2\mu b/\sigma^2}\Phi\!\left(\frac{-b-\mu T}{\sigma\sqrt T}\right)" data-display="true"></div><p>Materiality uses path probability, not only the terminal distribution.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>08</span><strong>DECOMPOSED UNCERTAINTY</strong></div><div class="latex-display" data-latex="\Sigma_{\mathrm{total}}=\Sigma_{\mathrm{feed}}+\Sigma_{\mathrm{retrieval}}+\Sigma_{\mathrm{pair}}+\Sigma_{\mathrm{spacing}}+\Sigma_{\mathrm{active}}+\Sigma_{\mathrm{forecast}}" data-display="true"></div><p>Independent named components remain visible instead of collapsing into an unexplained score.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>09</span><strong>SEQUENTIAL THESIS EVIDENCE</strong></div><div class="latex-display" data-latex="\mathrm{LLR}_{n+1}=\mathrm{clip}\!\left(\mathrm{LLR}_n+2\theta\sqrt{\Delta t}\,z_n,\,-2B,\,2B\right),\quad B=\log\frac{1-\beta}{\alpha}" data-display="true"></div><p>Direction evidence is a causal fold over standardized observed increments.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>10</span><strong>HAWKES EXCITATION</strong></div><div class="latex-display" data-latex="\lambda(t)=\mu+\sum_{t_i<t}\alpha e^{-\beta(t-t_i)},\qquad 0\le\alpha<\beta" data-display="true"></div><p>Event clustering modulates a cause-specific hazard; it is not a complete fill model.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>11</span><strong>SIGNED LEAD–LAG AREA</strong></div><div class="latex-display" data-latex="A_{xy}[t_0,t]=\frac12\int_{t_0}^{t}\left(x\,dy-y\,dx\right),\quad \widetilde A=\frac{2A_{xy}}{L_{xy}^2+\epsilon}" data-display="true"></div><p>Orientation distinguishes driver-first transport from a noisy path with the same endpoints.</p></article>
+        <article class="panel equation-card span-6"><div class="equation-label"><span>12</span><strong>CONDITIONAL EXPECTED SHORTFALL</strong></div><div class="latex-display" data-latex="\mathrm{ES}_{\alpha}(-\Pi)=-\frac1\alpha\sum_i w_i\left[\mu_i\Phi(z_i)-\sigma\phi(z_i)\right],\quad z_i=\frac{q_\alpha-\mu_i}{\sigma}" data-display="true"></div><p>Action selection compares executable value after the declared loss tail, fees, spread, and uncertainty.</p></article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-tab-panel" id="workspace-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <section class="data-grid">
+        <article class="panel span-7" data-landmark="lanes">
+          <div class="panel-head"><div><p class="kicker">RELAY · MESH · VENUE · LEADER · OPTIONAL</p><h2>LANE HEALTH</h2></div><span id="lanes-count" class="mono">0</span></div>
+          <ul id="lanes-list" class="lane-list" aria-live="polite"></ul>
+        </article>
+        <article class="panel span-5" data-landmark="recorder">
+          <div class="panel-head"><div><p class="kicker">CRITICAL PATH · GAPS</p><h2>RECORDER</h2></div><span id="recorder-state" class="mono">—</span></div>
+          <ul id="recorder-gaps" class="fact-list"></ul>
+          <p class="panel-note" id="recorder-note">—</p>
+        </article>
+        <article class="panel span-8" data-landmark="artifact">
+          <div class="panel-head"><div><p class="kicker">FITTED MATH IDENTITY · READINESS</p><h2>ARTIFACT READINESS</h2></div><span id="artifact-status" class="state-chip mono">NOT_LOADED</span></div>
+          <div class="metric-grid metric-grid-2 dense">
+            <div><span>ARTIFACT ID</span><strong id="art-id" class="mono">—</strong></div>
+            <div><span>FEATURE SCHEMA</span><strong id="art-schema" class="mono">—</strong></div>
+            <div><span>CALIBRATION METHOD</span><strong id="art-method" class="mono">—</strong></div>
+            <div><span>PROVENANCE</span><strong id="art-provenance" class="mono">—</strong></div>
+            <div><span>TRAINING / CAL WINDOW</span><strong id="art-window" class="mono">—</strong></div>
+            <div><span>VALID UNTIL</span><strong id="art-valid-until" class="mono">—</strong></div>
+            <div><span>SOURCE / CONFIG IDENTITY</span><strong id="art-source-identity" class="mono">—</strong></div>
+            <div><span>MODEL VERSION</span><strong id="art-model" class="mono">—</strong></div>
+            <div><span>EXACT MATH CONFIG SHA-256</span><strong id="art-config-sha" class="mono">—</strong></div>
+            <div><span>SEALED PAYLOAD SHA-256</span><strong id="art-payload-sha" class="mono">—</strong></div>
+            <div><span>FAILURE</span><strong id="art-failure" class="mono">—</strong></div>
+          </div>
+          <p class="panel-note" id="art-note">—</p>
+          <p class="panel-note" id="art-recovery">—</p>
+        </article>
+        <article class="panel span-4" data-landmark="manifests">
+          <div class="panel-head"><div><p class="kicker">SOURCE · CONFIG · MODEL</p><h2>MANIFESTS</h2></div></div>
+          <div class="stack-metrics">
+            <div><span>SOURCE</span><strong id="man-source" class="mono">—</strong></div>
+            <div><span>CONFIG</span><strong id="man-config" class="mono">—</strong></div>
+            <div><span>MODEL</span><strong id="man-model" class="mono">—</strong></div>
+            <div><span>UI CONTRACT</span><strong id="man-ui" class="mono">—</strong></div>
+          </div>
+          <p class="panel-note" id="man-note">—</p>
+        </article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-tab-panel" id="workspace-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+      <section class="evidence-grid">
+        <article class="panel span-7" data-landmark="declines">
+          <div class="panel-head"><div><p class="kicker">MEASURED · MARGIN · RECOVERY · RATE</p><h2>DECLINE FACTS</h2></div><span id="declines-count" class="mono">0</span></div>
+          <ul id="declines-list" class="fact-list" aria-live="polite"></ul>
+        </article>
+        <article class="panel span-5" data-landmark="decision">
+          <div class="panel-head"><div><p class="kicker">IMMUTABLE RECONSTRUCTION</p><h2>DECISION</h2></div><span id="decision-flag" class="state-chip mono">—</span></div>
+          <div class="stack-metrics">
+            <div><span>ID</span><strong id="dec-id" class="mono">—</strong></div>
+            <div><span>SELECTED</span><strong id="dec-selected" class="mono">—</strong></div>
+            <div><span>EVIDENCE</span><strong id="dec-evidence" class="mono">—</strong></div>
+            <div><span>PROPOSALS</span><strong id="dec-proposals" class="mono">—</strong></div>
+            <div><span>DECLINES</span><strong id="dec-declines" class="mono">—</strong></div>
+          </div>
+          <p class="panel-note" id="dec-note">—</p>
+        </article>
+        <article class="panel span-12" data-landmark="events">
+          <div class="panel-head"><div><p class="kicker">NEWEST FIRST</p><h2>OPERATOR EVENTS</h2></div><span id="events-count" class="mono">0</span></div>
+          <ol id="events-list" class="history-list" aria-live="polite"></ol>
+        </article>
+      </section>
+    </main>
+
+    <footer class="session-strip" data-landmark="footer">
+      <div><span>LIFECYCLE</span><strong id="foot-lifecycle" class="mono">DORMANT</strong></div>
+      <div><span>LIVE WRITE</span><strong id="foot-live" class="mono">DENIED</strong></div>
+      <div><span>SEQ</span><strong id="foot-seq" class="mono">0</strong></div>
+      <div><span>DISPLAY</span><strong class="mono">READ-ONLY / DECOUPLED</strong></div>
+      <div class="session-actions"><button type="button" id="footer-operator">OPERATOR</button><button type="button" class="kill-action" id="footer-kill">ENGAGE KILL</button></div>
+    </footer>
+  </div>
+
+  <section class="operator-drawer overlay" id="operator-drawer" hidden data-landmark="operator-drawer" aria-labelledby="operator-title" aria-modal="true" role="dialog">
+    <div class="operator-card">
+      <div class="operator-header">
+        <div><p class="kicker">RUST-VALIDATED PROFILE · BOUNDED COMMANDS</p><h2 id="operator-title">OPERATOR CONTROL</h2></div>
+        <button type="button" id="operator-close">CLOSE</button>
+      </div>
+
+      <div class="operator-grid" aria-label="Operator truth">
+        <div><span>STRATEGY</span><strong id="op-strategy" class="mono">—</strong></div>
+        <div><span>MODE</span><strong id="op-mode-truth" class="mono">—</strong></div>
+        <div><span>LIFECYCLE</span><strong id="op-lifecycle" class="mono">—</strong></div>
+        <div><span>PREREQUISITES</span><strong id="op-prereq" class="mono">—</strong></div>
+        <div><span>LIVE WRITE</span><strong id="op-live" class="mono">—</strong></div>
+        <div><span>KILL</span><strong id="op-kill-truth" class="mono">—</strong></div>
+        <div><span>LEASE</span><strong id="op-lease" class="mono">—</strong></div>
+        <div><span>RECONCILIATION</span><strong id="op-recon" class="mono">—</strong></div>
+        <div><span>CONNECTED</span><strong id="op-connected" class="mono">NO</strong></div>
+        <div><span>NEW RISK</span><strong id="op-new-risk" class="mono">DENIED</strong></div>
+        <div><span>REDUCTION</span><strong id="op-reduction" class="mono">DENIED</strong></div>
+        <div><span>WRITES</span><strong id="op-writes" class="mono">UNATTACHED</strong></div>
+      </div>
+
+      <fieldset class="ack-fields profile-fields">
+        <legend>NON-SECRET OPERATOR PROFILE</legend>
+        <p class="field-help">All amounts remain operator-configurable. The initial $0.10 per-order value is not a ceiling; Rust validates the exact value selected here against the reviewed runtime configuration.</p>
+        <div class="profile-grid">
+          <label class="operator-field" for="op-profile-name"><span>PROFILE NAME</span><input id="op-profile-name" class="mono" type="text" autocomplete="off"></label>
+          <label class="operator-field" for="op-mode"><span>MODE</span><select id="op-mode" class="mono"><option value="">SELECT MODE</option><option value="replay">REPLAY</option><option value="shadow">SHADOW</option><option value="live">LIVE</option></select></label>
+          <label class="operator-field profile-span" for="op-runtime-config-path"><span>REVIEWED RUNTIME CONFIG · ABSOLUTE PATH</span><input id="op-runtime-config-path" class="mono" type="text" spellcheck="false" autocomplete="off"></label>
+          <label class="operator-field profile-span" for="op-math-config-path"><span>REVIEWED MATH CONFIG · ABSOLUTE PATH</span><input id="op-math-config-path" class="mono" type="text" spellcheck="false" autocomplete="off"></label>
+          <label class="operator-field" for="op-market"><span>MARKET TICKER</span><input id="op-market" class="mono" type="text" autocomplete="off"></label>
+          <label class="operator-field" for="op-series"><span>SERIES TICKER</span><input id="op-series" class="mono" type="text" autocomplete="off"></label>
+        </div>
+
+        <h3 class="profile-subhead">SETTLEMENT DESCRIPTOR</h3>
+        <div class="profile-grid profile-grid-3">
+          <label class="operator-field" for="op-market-end"><span>MARKET END (EPOCH MS)</span><input id="op-market-end" class="mono" type="text" inputmode="numeric"></label>
+          <label class="operator-field" for="op-final-window"><span>FINAL WINDOW (SECONDS)</span><input id="op-final-window" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-target"><span>BENCHMARK TARGET ($)</span><input id="op-target" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-observation-count"><span>OBSERVATION COUNT</span><input id="op-observation-count" class="mono" type="text" inputmode="numeric"></label>
+          <label class="operator-field" for="op-settlement-comparison"><span>COMPARISON</span><select id="op-settlement-comparison" class="mono"><option value="">SELECT VERIFIED RULE</option><option value="greater_or_equal">GREATER OR EQUAL</option><option value="greater">GREATER</option><option value="less_or_equal">LESS OR EQUAL</option><option value="less">LESS</option></select></label>
+        </div>
+
+        <h3 class="profile-subhead">CAPITAL, ORDER &amp; LOSS LIMITS</h3>
+        <div class="profile-grid profile-grid-3">
+          <label class="operator-field" for="op-capital"><span>ALLOCATED CAPITAL ($)</span><input id="op-capital" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-order-funds-max"><span>ORDER SCALE Q_op ($)</span><input id="op-order-funds-max" class="mono" type="text" inputmode="decimal" placeholder="initial scale: 0.10"><small>Cash represented by a unit target. This controls scale and is not an order ceiling.</small></label>
+          <label class="operator-field" for="op-max-loss"><span>MAXIMUM LOSS ($)</span><input id="op-max-loss" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-max-drawdown"><span>MAXIMUM DRAWDOWN ($)</span><input id="op-max-drawdown" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-order-min"><span>MINIMUM ORDER</span><input id="op-order-min" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-order-max"><span>MAXIMUM ORDER</span><input id="op-order-max" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-order-increment"><span>ORDER INCREMENT</span><input id="op-order-increment" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-max-yes"><span>MAXIMUM YES</span><input id="op-max-yes" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-max-no"><span>MAXIMUM NO</span><input id="op-max-no" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-max-aggregate"><span>MAXIMUM AGGREGATE</span><input id="op-max-aggregate" class="mono" type="text" inputmode="decimal"></label>
+        </div>
+
+        <h3 class="profile-subhead">TIME &amp; WRITE BUDGET</h3>
+        <div class="profile-grid profile-grid-3">
+          <label class="operator-field" for="op-max-holding"><span>MAX HOLDING (SECONDS)</span><input id="op-max-holding" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-preclose"><span>FORCE REDUCE LEAD (SECONDS)</span><input id="op-preclose" class="mono" type="text" inputmode="decimal"></label>
+          <label class="operator-field" for="op-write-rate"><span>WRITE TOKENS / SECOND</span><input id="op-write-rate" class="mono" type="text" inputmode="numeric"></label>
+          <label class="operator-field" for="op-write-burst"><span>WRITE BURST TOKENS</span><input id="op-write-burst" class="mono" type="text" inputmode="numeric"></label>
+          <label class="operator-field" for="op-cancel-reserve"><span>CANCEL RESERVE</span><input id="op-cancel-reserve" class="mono" type="text" inputmode="numeric"></label>
+          <div class="execution-toggles"><label><input id="op-maker-enabled" type="checkbox"> MAKER ENABLED</label><label><input id="op-taker-enabled" type="checkbox"> TAKER ENABLED</label></div>
+        </div>
+        <div class="profile-fingerprints">
+          <div><span>PROFILE FINGERPRINT</span><strong id="op-profile-fingerprint" class="mono">—</strong></div>
+          <div><span>DEPLOYED PROFILE FILE SHA-256</span><strong id="op-deployed-profile-sha" class="mono">—</strong></div>
+          <div><span>REVIEWED RUNTIME BYTES SHA-256</span><strong id="op-runtime-template-sha" class="mono">—</strong></div>
+          <div><span>CONFIG FINGERPRINT</span><strong id="op-config-fingerprint" class="mono">—</strong></div>
+          <div><span>CREDENTIAL REFERENCE</span><strong id="op-credential-reference" class="mono">—</strong></div>
+          <div><span>PERSISTED AT</span><strong id="op-profile-path" class="mono">—</strong></div>
+        </div>
+        <div class="control-row"><button type="button" id="op-save-profile">VALIDATE &amp; SAVE PROFILE</button><button type="button" id="op-inspect-artifact">INSPECT MATH ARTIFACT</button></div>
+        <p class="status-line" id="op-profile-status" role="status"></p>
+      </fieldset>
+
+      <fieldset class="ack-fields session-io-fields" data-landmark="session-io">
+        <legend>REPLAY / SHADOW INPUT</legend>
+        <div class="profile-grid">
+          <label class="operator-field profile-span" for="sio-input-path"><span>INPUT RECORDING / JOURNAL</span><input id="sio-input-path" class="mono" type="text"></label>
+          <label class="operator-field profile-span" for="sio-journal-path"><span>CRITICAL JOURNAL · NEW PATH</span><input id="sio-journal-path" class="mono" type="text"></label>
+          <label class="operator-field profile-span" for="sio-decisions-path"><span>DECISION ARTIFACT · NEW PATH</span><input id="sio-decisions-path" class="mono" type="text"></label>
+        </div>
+        <div class="control-row"><button type="button" id="op-validate-session">VALIDATE SESSION I/O</button><button type="button" id="op-prepare-session">PREPARE SESSION REQUEST</button><button type="button" id="op-run-session">RUN REPLAY / SHADOW</button></div>
+        <p class="status-line" id="op-session-status" role="status"></p>
+      </fieldset>
+
+      <fieldset class="ack-fields" data-landmark="presentation">
+        <legend>PRESENTATION</legend>
+        <div class="accent-row">
+          <label class="operator-field" for="op-accent-color"><span>ACCENT COLOR · ANY HUE, KEPT LEGIBLE ON BLACK</span><input id="op-accent-color" type="color" value="#8FDBFF"></label>
+          <div class="control-row"><button type="button" id="op-accent-reset">RESET TO ICE BLUE</button></div>
+        </div>
+        <p class="status-line" id="op-accent-status" role="status"></p>
+      </fieldset>
+
+      <fieldset class="ack-fields">
+        <legend>TYPED ACKNOWLEDGEMENT</legend>
+        <div class="profile-grid">
+          <label class="operator-field" for="op-arm-ack"><span>ARM ACKNOWLEDGEMENT</span><input id="op-arm-ack" class="mono" type="text" value="ARM" autocomplete="off"></label>
+          <label class="operator-field" for="op-start-ack"><span>START ACKNOWLEDGEMENT</span><input id="op-start-ack" class="mono" type="text" value="START" autocomplete="off"></label>
+          <label class="operator-field" for="op-kill-confirm"><span>KILL CONFIRMATION</span><input id="op-kill-confirm" class="mono" type="text" placeholder="ENGAGE KILL" autocomplete="off"></label>
+          <label class="operator-field" for="op-recovery-code"><span>RECOVERY CODE</span><input id="op-recovery-code" class="mono" type="text" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <div class="control-row wrap"><button type="button" id="op-connect">CONNECT / PREFLIGHT</button><button type="button" id="op-arm">ARM</button><button type="button" id="op-start">START</button><button type="button" id="op-stop">STOP</button><button type="button" class="kill-action" id="op-kill">ENGAGE KILL</button><button type="button" id="op-recover">REQUEST RECOVERY</button><button type="button" id="op-export">EXPORT EVIDENCE</button></div>
+      <p class="status-line" id="op-status" role="status" aria-live="polite"></p>
+      <p class="panel-note" id="truth-note">—</p>
+    </div>
+  </section>
+</body>
+</html>

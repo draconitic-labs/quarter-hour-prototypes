@@ -1,0 +1,9 @@
+#include "doge/recorder.hpp"
+#include <boost/json.hpp>
+namespace doge {
+ProspectiveRecorder::ProspectiveRecorder(std::string path,std::size_t capacity):path_(std::move(path)),capacity_(capacity){}
+ProspectiveRecorder::~ProspectiveRecorder(){stop();}void ProspectiveRecorder::start(){if(thread_.joinable())return;stopping_=false;thread_=std::thread(&ProspectiveRecorder::run,this);}void ProspectiveRecorder::stop(){stopping_=true;condition_.notify_all();if(thread_.joinable())thread_.join();}
+bool ProspectiveRecorder::try_record(DecisionRecord record){std::unique_lock lock(mutex_,std::try_to_lock);if(!lock.owns_lock()||queue_.size()>=capacity_){++dropped_;return false;}queue_.push_back(std::move(record));condition_.notify_one();return true;}
+std::string ProspectiveRecorder::serialize(const DecisionRecord&r)const{boost::json::object o;o["decision_ns"]=r.decision_ns;o["ticker"]=r.ticker;o["rule_version"]=r.rule_version;o["reference"]=r.reference;o["fair_yes"]=r.fair_yes;o["yes_bid"]=r.yes_bid;o["yes_ask"]=r.yes_ask;o["no_bid"]=r.no_bid;o["no_ask"]=r.no_ask;o["predicted_yes_bid"]=r.predicted_yes_bid;o["predicted_no_bid"]=r.predicted_no_bid;o["target_side"]=to_string(r.target.side);o["target_quantity"]=r.target.quantity;o["target_limit"]=r.target.limit_price;o["target_expected_net"]=r.target.expected_net_dollars;o["position_side"]=to_string(r.position.side);o["position_quantity"]=r.position.quantity;o["action"]=r.action;o["fill_quantity"]=r.fill_quantity;o["actual_fees"]=r.actual_fees;o["realized_net"]=r.realized_net;return boost::json::serialize(o);}
+void ProspectiveRecorder::run(){std::ofstream output(path_,std::ios::app);while(true){DecisionRecord record;{std::unique_lock lock(mutex_);condition_.wait(lock,[&]{return stopping_||!queue_.empty();});if(queue_.empty()&&stopping_)break;record=std::move(queue_.front());queue_.pop_front();}if(output)output<<serialize(record)<<'\n';}if(output)output.flush();}
+}

@@ -1,0 +1,42 @@
+[package]
+name = "kalshi_hype_dual_momentum_bot"
+version = "0.1.0"
+edition = "2021"
+publish = false
+autobins = false
+description = "Standalone HYPE Kalshi fifteen-minute dual-momentum harvest bot"
+
+[[bin]]
+name = "hype-harvest"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+clap = { version = "4", features = ["derive", "env"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rsa = { version = "0.9", features = ["pem", "sha2"] }
+rust_decimal = { version = "1", features = ["serde-with-str"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tokio-tungstenite = { version = "0.27", features = ["rustls-tls-webpki-roots"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+axum = { version = "0.8", features = ["json"] }
+flate2 = "1"
+fs2 = "0.4"
+wisp = { git = "https://github.com/draconitic-labs/wisp" }
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }
+
+
+[dev-dependencies]
+rand = "0.8"

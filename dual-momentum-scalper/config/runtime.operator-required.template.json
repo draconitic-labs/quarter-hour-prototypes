@@ -1,0 +1,633 @@
+{
+  "mode": "OPERATOR_REQUIRED_live_shadow_or_replay",
+  "strategy_id": "btc-universal-dual-momentum-extremum",
+  "market_series_filters": ["OPERATOR_REQUIRED_SERIES_FILTER"],
+  "kalshi_rest_endpoint": {
+    "url": "https://external-api.kalshi.com/trade-api/v2",
+    "schema_version": "production-v2-2026-07-30"
+  },
+  "kalshi_ws_endpoint": {
+    "url": "wss://external-api-ws.kalshi.com/trade-api/ws/v2",
+    "schema_version": "production-v2-2026-07-30"
+  },
+  "kalshi_ws_transport_policy": {
+    "maximum_frame_bytes": "OPERATOR_REQUIRED_NONZERO_U32"
+  },
+  "kalshi_credentials_source": {
+    "kind": "operator_file",
+    "descriptor_path": "OPERATOR_REQUIRED_LOCAL_PATH"
+  },
+  "kalshi_execution_policy": {
+    "approved_rest_host": "external-api.kalshi.com",
+    "expected_fee_type": "OPERATOR_REQUIRED_CURRENT_SERIES_FEE_TYPE",
+    "expected_fee_multiplier": "OPERATOR_REQUIRED_CURRENT_NONNEGATIVE_I64",
+    "reviewed_fee_schedule_id": "OPERATOR_REQUIRED_CURRENT_FEE_SCHEDULE_ID",
+    "fee_schedule_effective_at_ns": "OPERATOR_REQUIRED_CURRENT_FEE_EFFECTIVE_I64",
+    "fee_schedule_expires_at_ns": "OPERATOR_REQUIRED_CURRENT_FEE_EXPIRY_I64_OR_NULL",
+    "resolved_maker_rate_ppm": "OPERATOR_REQUIRED_CURRENT_RESOLVED_U32",
+    "resolved_taker_rate_ppm": "OPERATOR_REQUIRED_CURRENT_RESOLVED_U32",
+    "trade_fee_rounding_increment_micros": "OPERATOR_REQUIRED_CURRENT_POSITIVE_I64",
+    "maximum_per_fill_rounding_reserve_micros": "OPERATOR_REQUIRED_CURRENT_NONNEGATIVE_I64",
+    "rest_timeout_ns": "OPERATOR_REQUIRED_NONZERO_U64",
+    "writer_lease_path": "OPERATOR_REQUIRED_LOCAL_PATH",
+    "subaccount": null,
+    "exchange_index": "OPERATOR_REQUIRED_I32",
+    "self_trade_prevention": "OPERATOR_REQUIRED_taker_at_cross_or_maker",
+    "create_order_cost_tokens": "OPERATOR_REQUIRED_CURRENT_NONZERO_U32",
+    "amend_order_cost_tokens": "OPERATOR_REQUIRED_CURRENT_NONZERO_U32",
+    "decrease_order_cost_tokens": "OPERATOR_REQUIRED_CURRENT_NONZERO_U32",
+    "cancel_order_cost_tokens": "OPERATOR_REQUIRED_CURRENT_NONZERO_U32"
+  },
+  "operator_acknowledgements": {
+    "arm": "OPERATOR_REQUIRED_EXACT_ARM_TEXT",
+    "start": "OPERATOR_REQUIRED_EXACT_START_TEXT",
+    "engage_kill": "OPERATOR_REQUIRED_EXACT_KILL_TEXT"
+  },
+  "constituent_manifest_source": {
+    "path": "OPERATOR_REQUIRED_LOCAL_PATH",
+    "expected_sha256": "OPERATOR_REQUIRED_SHA256"
+  },
+  "constituent_pair_manifest_source": {
+    "path": "OPERATOR_REQUIRED_LOCAL_PATH",
+    "expected_sha256": "OPERATOR_REQUIRED_SHA256"
+  },
+  "accepted_asset_manifest_source": {
+    "path": "OPERATOR_REQUIRED_LOCAL_PATH",
+    "expected_sha256": "OPERATOR_REQUIRED_SHA256"
+  },
+  "venue_adapter_config_by_constituent": {
+    "bitstamp-btcusd": {
+      "protocol": "bitstamp",
+      "websocket": "wss://ws.bitstamp.net",
+      "subscription_messages": [
+        {
+          "event": "bts:subscribe",
+          "data": {
+            "channel": "order_book_btcusd"
+          }
+        }
+      ],
+      "pairs": ["BTCUSD"],
+      "update_mode": "snapshot_each_message",
+      "checksum_required": false,
+      "sequence_required": false,
+      "maximum_frame_bytes": 8388608,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3
+    },
+    "coinbase-btcusd": {
+      "protocol": "coinbase",
+      "websocket": "wss://ws-feed.exchange.coinbase.com",
+      "subscription_messages": [
+        {
+          "type": "subscribe",
+          "product_ids": ["BTC-USD"],
+          "channels": ["level2_batch"]
+        }
+      ],
+      "pairs": ["BTC-USD"],
+      "update_mode": "snapshot_then_delta",
+      "checksum_required": false,
+      "sequence_required": false,
+      "maximum_frame_bytes": 8388608,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3
+    },
+    "paxos-itbit-btcusd": {
+      "protocol": "paxos",
+      "websocket": "wss://ws.paxos.com/marketdata/BTCUSD",
+      "subscription_messages": [],
+      "pairs": ["BTCUSD"],
+      "update_mode": "snapshot_then_delta",
+      "checksum_required": false,
+      "sequence_required": false,
+      "maximum_frame_bytes": 4194304,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3
+    },
+    "kraken-btcusd": {
+      "protocol": "kraken",
+      "websocket": "wss://ws.kraken.com/v2",
+      "subscription_messages": [
+        {
+          "method": "subscribe",
+          "params": {
+            "channel": "book",
+            "symbol": ["BTC/USD"],
+            "depth": 10,
+            "snapshot": true
+          }
+        }
+      ],
+      "pairs": ["BTC/USD"],
+      "update_mode": "snapshot_then_delta",
+      "checksum_required": true,
+      "sequence_required": false,
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3
+    },
+    "gemini-spot-btcusd": {
+      "protocol": "gemini",
+      "websocket": "wss://ws.gemini.com",
+      "subscription_messages": [
+        {
+          "id": "dms-gemini-spot-btcusd",
+          "method": "SUBSCRIBE",
+          "params": ["btcusd@depth10@100ms"]
+        }
+      ],
+      "pairs": ["BTCUSD"],
+      "update_mode": "snapshot_each_message",
+      "checksum_required": false,
+      "sequence_required": false,
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3
+    },
+    "bullish-btcusd": {
+      "protocol": "bullish",
+      "websocket": "wss://api.exchange.bullish.com/trading-api/v1/market-data/orderbook",
+      "subscription_messages": [
+        {
+          "method": "subscribe",
+          "id": "dms-bullish-btcusd",
+          "jsonrpc": "2.0",
+          "type": "command",
+          "params": {
+            "topic": "l2Orderbook",
+            "symbol": "BTCUSD"
+          }
+        }
+      ],
+      "pairs": ["BTCUSD"],
+      "update_mode": "snapshot_then_delta",
+      "checksum_required": false,
+      "sequence_required": false,
+      "maximum_frame_bytes": 8388608,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3
+    },
+    "crypto-com-btcusd": {
+      "protocol": "crypto_com",
+      "websocket": "wss://stream.crypto.com/exchange/v1/market",
+      "subscription_messages": [
+        {
+          "id": 1,
+          "method": "subscribe",
+          "params": {
+            "channels": ["book.BTC_USD.10"]
+          },
+          "nonce": 0
+        }
+      ],
+      "pairs": ["BTC_USD"],
+      "update_mode": "snapshot_each_message",
+      "checksum_required": false,
+      "sequence_required": false,
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3
+    },
+    "lmax-digital-btcusd": {
+      "protocol": "lmax_digital",
+      "websocket": "wss://public-data-api.london-digital.lmax.com/v1/web-socket",
+      "subscription_messages": [
+        {
+          "type": "SUBSCRIBE",
+          "channels": [
+            {
+              "name": "ORDER_BOOK",
+              "instruments": ["btc-usd"]
+            }
+          ]
+        }
+      ],
+      "pairs": ["btc-usd"],
+      "update_mode": "snapshot_each_message",
+      "checksum_required": false,
+      "sequence_required": false,
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3
+    }
+  },
+  "public_trade_adapter_config_by_source": {
+    "bitstamp-btcusd-trades": {
+      "protocol": "bitstamp",
+      "websocket": "wss://ws.bitstamp.net",
+      "subscription_messages": [
+        {
+          "event": "bts:subscribe",
+          "data": {"channel": "live_trades_btcusd"}
+        }
+      ],
+      "pair": "BTCUSD",
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": false,
+      "initial_snapshot_is_historical": false,
+      "coinbase_recovery_rest_url": null
+    },
+    "coinbase-btcusd-trades": {
+      "protocol": "coinbase",
+      "websocket": "wss://ws-feed.exchange.coinbase.com",
+      "subscription_messages": [
+        {
+          "type": "subscribe",
+          "product_ids": ["BTC-USD"],
+          "channels": ["matches", "heartbeat"]
+        }
+      ],
+      "pair": "BTC-USD",
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": false,
+      "initial_snapshot_is_historical": true,
+      "coinbase_recovery_rest_url": "https://api.exchange.coinbase.com/products/BTC-USD/trades"
+    },
+    "paxos-btcusd-trades": {
+      "protocol": "paxos",
+      "websocket": "wss://ws.paxos.com/executiondata/BTCUSD",
+      "subscription_messages": [],
+      "pair": "BTCUSD",
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": false,
+      "initial_snapshot_is_historical": true,
+      "coinbase_recovery_rest_url": null
+    },
+    "kraken-btcusd-trades": {
+      "protocol": "kraken",
+      "websocket": "wss://ws.kraken.com/v2",
+      "subscription_messages": [
+        {
+          "method": "subscribe",
+          "params": {
+            "channel": "trade",
+            "symbol": ["BTC/USD"],
+            "snapshot": true
+          }
+        }
+      ],
+      "pair": "BTC/USD",
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": false,
+      "initial_snapshot_is_historical": true,
+      "coinbase_recovery_rest_url": null
+    },
+    "gemini-btcusd-trades": {
+      "protocol": "gemini",
+      "websocket": "wss://ws.gemini.com",
+      "subscription_messages": [
+        {
+          "id": "dms-gemini-btcusd-trades",
+          "method": "SUBSCRIBE",
+          "params": ["btcusd@trade"]
+        }
+      ],
+      "pair": "BTCUSD",
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": false,
+      "initial_snapshot_is_historical": false,
+      "coinbase_recovery_rest_url": null
+    },
+    "bullish-btcusd-trades": {
+      "protocol": "bullish",
+      "websocket": "wss://api.exchange.bullish.com/trading-api/v1/market-data/trades",
+      "subscription_messages": [
+        {
+          "method": "subscribe",
+          "id": "dms-bullish-btcusd-trades",
+          "jsonrpc": "2.0",
+          "type": "command",
+          "params": {
+            "topic": "anonymousTrades",
+            "symbol": "BTCUSD"
+          }
+        }
+      ],
+      "pair": "BTCUSD",
+      "maximum_frame_bytes": 8388608,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": true,
+      "initial_snapshot_is_historical": true,
+      "coinbase_recovery_rest_url": null
+    },
+    "crypto-com-btcusd-trades": {
+      "protocol": "crypto_com",
+      "websocket": "wss://stream.crypto.com/exchange/v1/market",
+      "subscription_messages": [
+        {
+          "id": 2,
+          "method": "subscribe",
+          "params": {"channels": ["trade.BTC_USD"]},
+          "nonce": 0
+        }
+      ],
+      "pair": "BTC_USD",
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": false,
+      "initial_snapshot_is_historical": false,
+      "coinbase_recovery_rest_url": null
+    },
+    "lmax-digital-btcusd-trades": {
+      "protocol": "lmax_digital",
+      "websocket": "wss://public-data-api.london-digital.lmax.com/v1/web-socket",
+      "subscription_messages": [
+        {
+          "type": "SUBSCRIBE",
+          "channels": [
+            {
+              "name": "TICKER",
+              "instruments": ["btc-usd"]
+            }
+          ]
+        }
+      ],
+      "pair": "btc-usd",
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": false,
+      "initial_snapshot_is_historical": true,
+      "coinbase_recovery_rest_url": null
+    },
+    "binance-us-btcusdt-trades": {
+      "protocol": "binance_us",
+      "websocket": "wss://stream.binance.us:9443/ws/btcusdt@trade",
+      "subscription_messages": [],
+      "pair": "BTCUSDT",
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_transport_age_ns": 3000000000,
+      "sequence_required": true,
+      "initial_snapshot_is_historical": false,
+      "coinbase_recovery_rest_url": null
+    }
+  },
+  "optional_leader_adapter_config_by_source": {
+    "pyth-pro-btcusd": {
+      "protocol": "pyth_pro",
+      "correlation_tag": "pyth",
+      "websocket_urls": [
+        "wss://pyth-lazer-0.dourolabs.app/v1/stream",
+        "wss://pyth-lazer-1.dourolabs.app/v1/stream",
+        "wss://pyth-lazer-2.dourolabs.app/v1/stream"
+      ],
+      "subscription_messages": [
+        {
+          "type": "subscribe",
+          "subscriptionId": 1,
+          "priceFeedIds": [1],
+          "properties": [
+            "price",
+            "bestBidPrice",
+            "bestAskPrice",
+            "feedUpdateTimestamp"
+          ],
+          "formats": [],
+          "channel": "real_time",
+          "ignoreInvalidFeeds": true
+        }
+      ],
+      "pair": "Crypto.BTC/USD",
+      "authentication": {
+        "kind": "bearer_token_file",
+        "path": "OPERATOR_REQUIRED_LOCAL_PATH"
+      },
+      "pyth_price_feed_id": 1,
+      "pyth_price_exponent": -8,
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 5,
+      "maximum_age_ns": 250000000,
+      "access_expires_at_ns": 1786579200000000000
+    },
+    "alltick-trial-btcusdt": {
+      "protocol": "all_tick",
+      "correlation_tag": "aggregator:alltick",
+      "websocket_urls": [
+        "wss://quote.alltick.co/quote-b-ws-api"
+      ],
+      "subscription_messages": [
+        {
+          "cmd_id": 22002,
+          "seq_id": 1,
+          "trace": "dms-btcusdt-orderbook",
+          "data": {
+            "symbol_list": [
+              {
+                "code": "BTCUSDT",
+                "depth_level": 5
+              }
+            ]
+          }
+        }
+      ],
+      "pair": "BTCUSDT",
+      "authentication": {
+        "kind": "query_token_file",
+        "parameter": "token",
+        "path": "OPERATOR_REQUIRED_LOCAL_PATH"
+      },
+      "pyth_price_feed_id": null,
+      "pyth_price_exponent": null,
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 3,
+      "maximum_age_ns": 2000000000,
+      "access_expires_at_ns": 1785974400000000000
+    },
+    "binance-us-spot-btcusdt": {
+      "protocol": "binance_spot",
+      "correlation_tag": "binance-us",
+      "websocket_urls": [
+        "wss://stream.binance.us:9443/ws"
+      ],
+      "subscription_messages": [
+        {
+          "method": "SUBSCRIBE",
+          "params": ["btcusdt@bookTicker"],
+          "id": 1
+        }
+      ],
+      "pair": "BTCUSDT",
+      "authentication": {
+        "kind": "none"
+      },
+      "pyth_price_feed_id": null,
+      "pyth_price_exponent": null,
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 5,
+      "maximum_age_ns": 1000000000,
+      "access_expires_at_ns": null
+    },
+    "gemini-spot-book-ticker": {
+      "protocol": "gemini_spot",
+      "correlation_tag": "gemini",
+      "websocket_urls": [
+        "wss://ws.gemini.com"
+      ],
+      "subscription_messages": [
+        {
+          "id": "dms-gemini-spot-book-ticker",
+          "method": "SUBSCRIBE",
+          "params": ["btcusd@bookTicker"]
+        }
+      ],
+      "pair": "BTCUSD",
+      "authentication": {
+        "kind": "none"
+      },
+      "pyth_price_feed_id": null,
+      "pyth_price_exponent": null,
+      "maximum_frame_bytes": 1048576,
+      "reconnect_backoff_ns": 1000000000,
+      "recovery_valid_frames": 5,
+      "maximum_age_ns": 1000000000,
+      "access_expires_at_ns": null
+    }
+  },
+  "gemini_prediction_reference_config": {
+    "correlation_tag": "gemini",
+    "discovery_url": "https://api.gemini.com/v1/prediction-markets/events?status=active&category=crypto&limit=100",
+    "websocket": "wss://ws.gemini.com",
+    "instrument_symbol_prefixes": ["GEMI-BTC"],
+    "stream_suffix": "bookTicker",
+    "maximum_contracts": 64,
+    "maximum_discovery_bytes": 8388608,
+    "maximum_frame_bytes": 1048576,
+    "discovery_refresh_ns": 30000000000,
+    "request_timeout_ns": 5000000000,
+    "reconnect_backoff_ns": 1000000000
+  },
+  "exchange_terms_manifest_policy": {
+    "path": "OPERATOR_REQUIRED_LOCAL_PATH",
+    "expected_sha256": "OPERATOR_REQUIRED_SHA256"
+  },
+  "mesh_nowcast_config": {
+    "minimum_healthy_constituents": "OPERATOR_REQUIRED_NONZERO_U16"
+  },
+  "relay_alignment_config": {
+    "maximum_age_ns": "OPERATOR_REQUIRED_NONZERO_U64"
+  },
+  "source_connection_counts": {
+    "by_source": {
+      "bitstamp-btcusd": 1,
+      "coinbase-btcusd": 1,
+      "paxos-itbit-btcusd": 1,
+      "kraken-btcusd": 1,
+      "gemini-spot-btcusd": 1,
+      "bullish-btcusd": 1,
+      "crypto-com-btcusd": 1,
+      "lmax-digital-btcusd": 1
+    }
+  },
+  "source_age_limits": {
+    "nanoseconds_by_source": {
+      "kalshi": 2000000000,
+      "bitstamp-btcusd": 2000000000,
+      "coinbase-btcusd": 2000000000,
+      "paxos-itbit-btcusd": 3000000000,
+      "kraken-btcusd": 2000000000,
+      "gemini-spot-btcusd": 1000000000,
+      "bullish-btcusd": 2000000000,
+      "crypto-com-btcusd": 3000000000,
+      "lmax-digital-btcusd": 3000000000
+    }
+  },
+  "clock_discipline_config": {
+    "maximum_offset_ns": "OPERATOR_REQUIRED_NONZERO_U64",
+    "maximum_uncertainty_ns": "OPERATOR_REQUIRED_NONZERO_U64"
+  },
+  "critical_journal_config": {
+    "directory": "OPERATOR_REQUIRED_LOCAL_PATH",
+    "sync_each_record": true
+  },
+  "minimum_independent_evidence_policy": {
+    "minimum_families_for_moderate_signal": "OPERATOR_REQUIRED_NONZERO_U16"
+  },
+  "maker_enabled": "OPERATOR_REQUIRED_BOOL",
+  "taker_enabled": "OPERATOR_REQUIRED_BOOL",
+  "maker_quote_lifecycle_config": {
+    "maximum_rest_ns": "OPERATOR_REQUIRED_NONZERO_U64",
+    "cancel_before_valid_until_ns": "OPERATOR_REQUIRED_NONZERO_U64",
+    "cancel_on_impulse_change": "OPERATOR_REQUIRED_BOOL"
+  },
+  "expected_shortfall_config": {
+    "penalty_ppm": "OPERATOR_REQUIRED_U32"
+  },
+  "uncertainty_reserve_config": {
+    "model_penalty_micros_per_unit": "OPERATOR_REQUIRED_I64",
+    "fill_penalty_micros": "OPERATOR_REQUIRED_I64"
+  },
+  "entry_value_thresholds": {
+    "maker_micros": "OPERATOR_REQUIRED_I64",
+    "taker_micros": "OPERATOR_REQUIRED_I64",
+    "single_strong_lane_micros": "OPERATOR_REQUIRED_I64",
+    "flip_micros": "OPERATOR_REQUIRED_I64",
+    "minimum_edge_to_shortfall_ratio_ppm": "OPERATOR_REQUIRED_U32_ZERO_DISABLES",
+    "minimum_barrier_probability_ppm": "OPERATOR_REQUIRED_U32_PPM_ZERO_DISABLES"
+  },
+  "exit_continuation_config": {
+    "minimum_continuation_micros": "OPERATOR_REQUIRED_I64",
+    "maximum_holding_ns": "OPERATOR_REQUIRED_NONZERO_U64",
+    "runner_fraction_ppm": "OPERATOR_REQUIRED_U32_BELOW_1000000_ZERO_DISABLES_RUNNERS",
+    "giveback_fraction_ppm": "OPERATOR_REQUIRED_U32_IN_1_TO_1000000",
+    "giveback_floor_micros": "OPERATOR_REQUIRED_NONNEGATIVE_I64",
+    "decayed_giveback_scale_ppm": "OPERATOR_REQUIRED_U32_IN_1_TO_1000000"
+  },
+  "settlement_carry_config": {
+    "final_window_entry_enabled": "OPERATOR_REQUIRED_BOOL",
+    "force_reduce_before_close_ns": "OPERATOR_REQUIRED_NONZERO_U64"
+  },
+  "capital_allocation_micros": "OPERATOR_REQUIRED_POSITIVE_I64",
+  "position_limits": {
+    "maximum_yes": "OPERATOR_REQUIRED_COUNT_MICROS",
+    "maximum_no": "OPERATOR_REQUIRED_COUNT_MICROS"
+  },
+  "aggregate_exposure_limits": {
+    "maximum_open_and_pending": "OPERATOR_REQUIRED_COUNT_MICROS"
+  },
+  "loss_and_drawdown_limits": {
+    "maximum_loss_micros": "OPERATOR_REQUIRED_POSITIVE_I64",
+    "maximum_drawdown_micros": "OPERATOR_REQUIRED_POSITIVE_I64"
+  },
+  "order_size_policy": {
+    "minimum": "OPERATOR_REQUIRED_COUNT_MICROS",
+    "maximum": "OPERATOR_REQUIRED_COUNT_MICROS",
+    "increment": "OPERATOR_REQUIRED_COUNT_MICROS",
+    "maximum_fee_inclusive_funds_micros": "OPERATOR_REQUIRED_POSITIVE_I64"
+  },
+  "order_rate_policy": {
+    "write_tokens_per_second": "OPERATOR_REQUIRED_NONZERO_U32",
+    "burst_tokens": "OPERATOR_REQUIRED_NONZERO_U32"
+  },
+  "cancel_reserve_policy": {
+    "reserved_write_tokens": "OPERATOR_REQUIRED_NONZERO_U32"
+  },
+  "kill_switch_config": {
+    "file_path": "OPERATOR_REQUIRED_LOCAL_PATH"
+  }
+}

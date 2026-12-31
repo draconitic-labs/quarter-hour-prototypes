@@ -1,0 +1,109 @@
+schema_version = 2
+authority_preimplementation_sha256 = "f9c187c98d9b83e375456bf88b9e06fcb585ddc04372c32002bf63693c5fa27b"
+catalog_source = "crates/market-data/src/contracts.rs"
+expected_contract_count = 80
+
+[limits]
+logical_venues_per_asset = 8
+delivery_lanes_per_venue = 2
+levels_per_side_per_source = 256
+consolidated_levels_per_side = 512
+spacing_knots = 256
+private_identity_history = 64
+
+[environments.production]
+rest_base = "https://external-api.kalshi.com/trade-api/v2"
+websocket_base = "wss://external-api-ws.kalshi.com/trade-api/ws/v2"
+
+[environments.demo]
+rest_base = "https://external-api.demo.kalshi.co/trade-api/v2"
+websocket_base = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
+
+[documents.cme_constituents]
+url = "https://docs.cfbenchmarks.com/CME%20CF%20Constituent%20Exchanges.pdf"
+version = "13.6"
+version_date = "2026-07-27"
+sha256 = "ff036a28478f6972d1bcf7c733136145f6ecd18d8d2917d66016b3559cc5aff3"
+
+[documents.cme_rti]
+url = "https://docs.cfbenchmarks.com/CME%20CF%20Real%20Time%20Indices%20Methodology.pdf"
+version = "16.8"
+version_date = "2026-06-29"
+sha256 = "bce46ce0be91b85c733c17aca0442d7f4b5b5a97aa68510676698d36597ea8cf"
+
+[documents.cf_constituents]
+url = "https://docs.cfbenchmarks.com/CF%20Constituent%20Exchanges.pdf"
+version = "9.7"
+version_date = "2026-06-15"
+sha256 = "c4013dc43f40a090e5e343911c1751e8a2226750a36cd4b34dbfd1cd48d8eb5d"
+
+[documents.cf_spot]
+url = "https://docs.cfbenchmarks.com/CF%20Spot%20Rate%20Methodology%20Guide.pdf"
+version = "15.5"
+version_date = "2026-07-27"
+sha256 = "fdc4d0a5d8ad4e65450ef1cd8523beebdb0e5237a0875238268e009bf4ee21ea"
+
+[assets.btc]
+profile = "BRTI"
+methodology_document = "cme_rti"
+constituent_document = "cme_constituents"
+contract_ids = [
+  "B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10",
+  "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18", "B19", "B20",
+  "B21", "B22", "B23", "B24", "B25", "B26", "B27", "B28", "B29", "B30",
+  "B31", "B32", "B33", "B34", "B35", "B36", "B37", "B38", "B39",
+]
+constituent_publishers = [
+  "bitstamp-btcusd",
+  "bullish-btcusd",
+  "coinbase-btcusd",
+  "crypto-com-btcusd",
+  "gemini-btcusd",
+  "kraken-btcusd",
+  "lmax-btcusd",
+]
+causal_nonconstituent_publishers = ["itbit-btcusd"]
+
+[assets.doge]
+profile = "DOGEUSD_RTI"
+methodology_document = "cf_spot"
+constituent_document = "cf_constituents"
+contract_ids = [
+  "DG01", "DG02", "DG03", "DG04", "DG05", "DG06", "DG07", "DG08",
+  "DG09", "DG10", "DG11", "DG12", "DG13", "DG14", "DG15", "DG16",
+]
+constituent_publishers = [
+  "bitstamp-dogeusd",
+  "coinbase-dogeusd",
+  "crypto-com-dogeusd",
+  "gemini-dogeusd",
+  "kraken-dogeusd",
+]
+causal_nonconstituent_publishers = []
+
+[assets.sol]
+profile = "SOLUSD_RTI"
+methodology_document = "cme_rti"
+constituent_document = "cme_constituents"
+contract_ids = [
+  "SL01", "SL02", "SL03", "SL04", "SL05", "SL06", "SL07", "SL08", "SL09",
+  "SL10", "SL11", "SL12", "SL13", "SL14", "SL15", "SL16", "SL17", "SL18",
+  "SL19", "SL20", "SL21", "SL22", "SL23", "SL24", "SL25",
+]
+constituent_publishers = [
+  "bitstamp-solusd",
+  "coinbase-solusd",
+  "crypto-com-solusd",
+  "gemini-solusd",
+  "kraken-solusd",
+  "lmax-solusd",
+]
+causal_nonconstituent_publishers = ["bullish-solusd"]
+
+[ownership]
+public_snapshots = "bounded_latest_value"
+ordered_market_events = "bounded_ordered_queue_with_gap_recovery"
+private_truth = "lossless_ordered_queue_off_and_reconcile_on_overflow"
+optional_absence = "causal_half_life_decay"
+mandatory_absence = "invalidate_new_exposure_keep_reduction_live"
+raw_recording = "retired"

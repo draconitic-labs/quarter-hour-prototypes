@@ -1,0 +1,1 @@
+{"type":"orderbook_snapshot","seq":101,"msg":{"market_ticker":"KXDOGE15M-FIXTURE","yes_dollars":[["0.480","12.00"],["0.470","6.50"]],"no_dollars":[["0.480","10.00"],["0.470","5.00"]],"ts_ms":1786093200100}}

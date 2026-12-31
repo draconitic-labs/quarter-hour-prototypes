@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "archive": "all-kalshi-15m/2026-08-11/2300-001.jsonl",
+    "archive_sha256": "175606315a7f4b64e70fc8b91ab9a7c7455dd721dab753199f201b191864dd38",
+    "ticker": "KXBTC15M-26AUG111945-45",
+    "selection": "Causally ordered compact extract: the last Kraken quote before its sell cascade, exact selected sell prints while Kalshi NO was still 25/26, one-second exact Kalshi top-book observations through NO 47/48, and two raw post-high-water opposing depth additions. Future records were not used as live features."
+  },
+  "events": [
+    {
+      "kind": "external_book",
+      "record_sequence": 8402547,
+      "received_monotonic_ns": 26021927975745,
+      "source_id": "kraken-spot",
+      "price": 63561.3,
+      "bid": 63561.3,
+      "ask": 63561.4,
+      "bid_quantity": 0.07081352,
+      "ask_quantity": 0.23559784
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8402890,
+      "received_monotonic_ns": 26022643849814,
+      "yes_bid_micros": 740000,
+      "yes_ask_micros": 750000,
+      "yes_bid_quantity": 204879,
+      "yes_ask_quantity": 326975
+    },
+    {
+      "kind": "external_trade",
+      "record_sequence": 8402995,
+      "received_monotonic_ns": 26022865356798,
+      "source_id": "kraken-spot",
+      "trade_id": "105013997",
+      "price": 63561.3,
+      "quantity": 0.00047578,
+      "aggressor": "sell"
+    },
+    {
+      "kind": "external_trade",
+      "record_sequence": 8402997,
+      "received_monotonic_ns": 26022865399983,
+      "source_id": "kraken-spot",
+      "trade_id": "105014003",
+      "price": 63560.0,
+      "quantity": 0.05311874,
+      "aggressor": "sell"
+    },
+    {
+      "kind": "external_trade",
+      "record_sequence": 8403001,
+      "received_monotonic_ns": 26022865452266,
+      "source_id": "kraken-spot",
+      "trade_id": "105014007",
+      "price": 63558.8,
+      "quantity": 0.51689745,
+      "aggressor": "sell"
+    },
+    {
+      "kind": "external_trade",
+      "record_sequence": 8403008,
+      "received_monotonic_ns": 26022865548787,
+      "source_id": "kraken-spot",
+      "trade_id": "105014012",
+      "price": 63556.3,
+      "quantity": 0.17191573,
+      "aggressor": "sell"
+    },
+    {
+      "kind": "external_trade",
+      "record_sequence": 8403013,
+      "received_monotonic_ns": 26022865619749,
+      "source_id": "kraken-spot",
+      "trade_id": "105014020",
+      "price": 63556.3,
+      "quantity": 0.0632,
+      "aggressor": "sell"
+    },
+    {
+      "kind": "external_trade",
+      "record_sequence": 8403015,
+      "received_monotonic_ns": 26022865650407,
+      "source_id": "kraken-spot",
+      "trade_id": "105014029",
+      "price": 63548.0,
+      "quantity": 0.16411384,
+      "aggressor": "sell"
+    },
+    {
+      "kind": "external_book",
+      "record_sequence": 8403016,
+      "received_monotonic_ns": 26022865661464,
+      "source_id": "kraken-spot",
+      "price": 63548.0,
+      "bid": 63548.0,
+      "ask": 63561.3,
+      "bid_quantity": 1.25813891,
+      "ask_quantity": 0.11
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8403924,
+      "received_monotonic_ns": 26023642015446,
+      "yes_bid_micros": 740000,
+      "yes_ask_micros": 750000,
+      "yes_bid_quantity": 277458,
+      "yes_ask_quantity": 239635
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8404605,
+      "received_monotonic_ns": 26024661645515,
+      "yes_bid_micros": 740000,
+      "yes_ask_micros": 750000,
+      "yes_bid_quantity": 391694,
+      "yes_ask_quantity": 233859
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8405869,
+      "received_monotonic_ns": 26025667089428,
+      "yes_bid_micros": 750000,
+      "yes_ask_micros": 760000,
+      "yes_bid_quantity": 179912,
+      "yes_ask_quantity": 273838
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8407956,
+      "received_monotonic_ns": 26029679978284,
+      "yes_bid_micros": 760000,
+      "yes_ask_micros": 770000,
+      "yes_bid_quantity": 425611,
+      "yes_ask_quantity": 80754
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8408609,
+      "received_monotonic_ns": 26030684499002,
+      "yes_bid_micros": 770000,
+      "yes_ask_micros": 780000,
+      "yes_bid_quantity": 204226,
+      "yes_ask_quantity": 404605
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8409629,
+      "received_monotonic_ns": 26032687627120,
+      "yes_bid_micros": 780000,
+      "yes_ask_micros": 790000,
+      "yes_bid_quantity": 1764438,
+      "yes_ask_quantity": 312659
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8411471,
+      "received_monotonic_ns": 26036712351525,
+      "yes_bid_micros": 780000,
+      "yes_ask_micros": 790000,
+      "yes_bid_quantity": 21592,
+      "yes_ask_quantity": 662166
+    },
+    {
+      "kind": "kalshi_book",
+      "record_sequence": 8415554,
+      "received_monotonic_ns": 26037765860969,
+      "yes_bid_micros": 520000,
+      "yes_ask_micros": 530000,
+      "yes_bid_quantity": 77300,
+      "yes_ask_quantity": 228969
+    },
+    {
+      "kind": "kalshi_delta",
+      "record_sequence": 8416400,
+      "received_monotonic_ns": 26038704531246,
+      "sequence": 6773461,
+      "outcome": "yes",
+      "price_micros": 520000,
+      "quantity_delta": 5000
+    },
+    {
+      "kind": "kalshi_delta",
+      "record_sequence": 8416401,
+      "received_monotonic_ns": 26038705905937,
+      "sequence": 6773462,
+      "outcome": "yes",
+      "price_micros": 520000,
+      "quantity_delta": 5000
+    }
+  ]
+}

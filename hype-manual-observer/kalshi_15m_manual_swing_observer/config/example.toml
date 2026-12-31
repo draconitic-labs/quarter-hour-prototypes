@@ -1,0 +1,45 @@
+[application]
+mode = "live" # live | mock | replay
+# Live mode uses public Kalshi REST plus public venue websockets.
+# A Kalshi private key is optional and only upgrades to their authenticated WebSocket.
+recordings_directory = "./recordings"
+visual_publish_interval_ms = 50
+urgent_advisory_transitions_immediate = true
+
+[kalshi]
+rest_base_url = "https://external-api.kalshi.com/trade-api/v2"
+websocket_url = "wss://external-api-ws.kalshi.com/trade-api/ws/v2"
+key_id_environment_variable = "KALSHI_API_KEY_ID"
+private_key_path_environment_variable = "KALSHI_PRIVATE_KEY_PATH"
+request_cfbenchmarks_relay = true
+price_representation = "dollars_fixed_point"
+
+[selected_market]
+# This is an evaluation/display assumption, not a capital, order, or position limit.
+evaluation_quantity_contracts = "10.00"
+discovery_interval_seconds = 15
+snapshot_before_ready = true
+reject_stale_generation_frames = true
+
+[signal]
+scale_horizons_ms = [750, 3000, 15000, 60000]
+scale_alphas = [0.35, 0.15, 0.06, 0.02]
+strong_entry_threshold = 0.34
+turn_forming_threshold = 0.50
+exhaustion_threshold = 0.58
+minimum_directional_source_quality = 0.20
+# Operator-facing confirmation only. Entry threshold is unchanged.
+display_dwell_ms = 2000
+entry_dwell_ms = 800
+exit_dwell_ms = 400
+
+[recording]
+normalized_event_capacity = 16384
+raw_frame_recording = false
+flush_every_records = 64
+
+[ui]
+color_transitions_ms = 650
+avoid_flashing = true
+sound_enabled = false
+desktop_notifications_enabled = false

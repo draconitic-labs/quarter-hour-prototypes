@@ -1,0 +1,17 @@
+#include "doge/decision.hpp"
+#include "doge/fees.hpp"
+#include <algorithm>
+#include <cmath>
+namespace doge {
+double AggressiveDecisionEngine::adverse_cost(const FairState&f,double horizon,double quantity)const{const double latency=config_.assumed_one_way_latency_ms/1000.0;return quantity*(std::abs(f.probability_velocity)*latency+0.5*std::abs(f.probability_acceleration)*latency*latency+0.35*f.forecast_stddev*std::sqrt(std::max(latency/std::max(horizon,0.05),0.0)));}
+std::vector<QuantityValue>AggressiveDecisionEngine::enumerate(ContractSide side,const FairState&f,const std::vector<ResponseForecast>&forecasts,const KalshiBook&book)const{
+    std::vector<QuantityValue>out;if(side==ContractSide::Flat||forecasts.empty())return out;const double future=side==ContractSide::Yes?std::max(forecasts.front().yes_bid_mean,forecasts.back().yes_bid_mean):std::max(forecasts.front().no_bid_mean,forecasts.back().no_bid_mean);const double settle=side==ContractSide::Yes?f.yes_probability:1-f.yes_probability;
+    const double increment=std::max(config_.quantity_increment,0.01);for(std::size_t step=1;step<=static_cast<std::size_t>(std::floor(config_.operator_max_contracts/increment+1e-9));++step){const double q=increment*step;double filled=0,entry=book.executable_buy(side,q,&filled);if(entry<=0||filled+1e-9<q||entry*q>config_.allocated_cash+1e-9)break;const double entry_fee=kalshi_fee(q,entry,config_.taker_fee_multiplier),exit_fee=kalshi_fee(q,future,config_.taker_fee_multiplier);const double top=side==ContractSide::Yes?book.yes_ask():book.no_ask(),impact=q*std::max(0.0,entry-top),adverse=adverse_cost(f,forecasts.front().horizon_seconds,q);const double catchup=q*(future-entry)-entry_fee-exit_fee-impact-adverse,settlement=q*(settle-entry)-entry_fee-impact-adverse;out.push_back({side,q,TimeInForce::ImmediateOrCancel,entry,future,entry_fee,exit_fee,impact,adverse,catchup,settlement,std::max(catchup,settlement)});}return out;
+}
+Target AggressiveDecisionEngine::choose(const FairState&f,const std::vector<ResponseForecast>&forecasts,const KalshiBook&book,const PositionState&position,double change_score)const{
+    if(!f.defined||forecasts.empty())return{};auto candidates=enumerate(ContractSide::Yes,f,forecasts,book);auto no=enumerate(ContractSide::No,f,forecasts,book);candidates.insert(candidates.end(),no.begin(),no.end());QuantityValue best{};double best_adjusted=0;
+    for(const auto&c:candidates){double adjusted=c.selected_net_dollars;if(position.side==c.side&&adjusted>0)adjusted+=std::min(0.0025*c.quantity,0.10*adjusted);if(change_score>2){const bool aligned=(c.side==ContractSide::Yes&&f.probability_velocity>0)||(c.side==ContractSide::No&&f.probability_velocity<0);if(aligned)adjusted+=std::min(0.001*change_score,0.004)*c.quantity;}if(adjusted>best_adjusted+config_.decision_numerical_epsilon){best=c;best_adjusted=adjusted;}}
+    if(best.side==ContractSide::Flat||best_adjusted<=config_.decision_numerical_epsilon)return{ContractSide::Flat,0,TimeInForce::ImmediateOrCancel,0,0,position.side==ContractSide::Flat?0.9999:book.executable_reduce(position.side,position.quantity),"both sides have nonpositive executable value after concrete costs"};
+    return{best.side,best.quantity,best.time_in_force,best_adjusted,best.entry_price,position.side==ContractSide::Flat?0.9999:book.executable_reduce(position.side,position.quantity),best.catchup_net_dollars>=best.settlement_net_dollars?"positive predicted executable catch-up value":"positive independently recomputed settlement value"};
+}
+}

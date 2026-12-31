@@ -1,0 +1,21 @@
+[package]
+name = "strategies"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+bot-domain = { path = "../bot-domain" }
+execution-owner = { path = "../execution-owner" }
+kalshi-runtime = { path = "../kalshi-runtime" }
+market-data = { path = "../market-data" }
+serde.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

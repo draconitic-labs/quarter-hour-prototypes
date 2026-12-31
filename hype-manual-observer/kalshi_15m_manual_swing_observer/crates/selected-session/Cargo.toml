@@ -1,0 +1,15 @@
+[package]
+name = "selected-session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+futures-util.workspace = true
+observer-domain = { path = "../observer-domain" }
+parking_lot.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true

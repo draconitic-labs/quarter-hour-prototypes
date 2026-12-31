@@ -1,0 +1,33 @@
+version = "0.3.1-source-rewrite"
+objective = "perfect-extrema-oracle"
+production_authority = "strategy -> odds_controller -> target_controller -> order_bridge -> lifecycle_ledger"
+
+[traded_state]
+primary = "kalshi_executable_yes_no_odds"
+upstream_evidence = ["solana_native", "cex", "benchmark", "oracle", "slot", "leader", "flow", "liquidity_graph"]
+
+[action]
+forced_always_in = false
+flat_requires_nonpositive_best_executable_edge = true
+confidence_veto = false
+global_source_health_veto = false
+archive_required_at_startup = false
+legacy_strategy_direct_orders = false
+
+[execution]
+sell_before_opposite_buy = true
+reconciled_open_requires_zero_old_side_witness = true
+reexpress_failed_close = true
+one_inventory_authority = true
+deterministic_client_order_ids = true
+
+[causality]
+receive_time_ordering = true
+teacher_live_access = false
+centered_filters = false
+future_fields_allowed_only_when_source_event_is_causal = true
+
+[research]
+rich_models_default_role = "shadow_challenger"
+challenger_may_veto = false
+archive_may_write_production_config = false

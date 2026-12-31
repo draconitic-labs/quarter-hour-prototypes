@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.24)
+project(doge_extremum_hunter VERSION 0.1.0 LANGUAGES C CXX)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+find_package(OpenSSL REQUIRED)
+find_package(Threads REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(LIBCURL REQUIRED IMPORTED_TARGET libcurl)
+add_library(doge_hot STATIC
+    c_hot/fixed_point.c c_hot/ring_buffer.c c_hot/timestamp.c c_hot/book_kernel.c)
+target_include_directories(doge_hot PUBLIC c_hot)
+target_compile_options(doge_hot PRIVATE -Wall -Wextra -Wpedantic)
+add_library(doge_core STATIC
+    src/types.cpp src/config.cpp src/fees.cpp src/settlement.cpp src/benchmark.cpp
+    src/probability.cpp src/response.cpp src/decision.cpp src/source_adapters.cpp
+    src/network.cpp src/kalshi_client.cpp src/execution.cpp src/recorder.cpp src/engine.cpp
+    src/boost_json.cpp)
+target_include_directories(doge_core PUBLIC include c_hot)
+target_compile_definitions(doge_core PUBLIC BOOST_ERROR_CODE_HEADER_ONLY BOOST_SYSTEM_NO_LIB)
+target_compile_options(doge_core PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
+target_link_libraries(doge_core PUBLIC doge_hot OpenSSL::SSL OpenSSL::Crypto PkgConfig::LIBCURL Threads::Threads)
+add_executable(doge_extremum_hunter src/main.cpp)
+target_link_libraries(doge_extremum_hunter PRIVATE doge_core)
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(doge_tests tests/test_main.cpp)
+    target_link_libraries(doge_tests PRIVATE doge_core)
+    target_compile_definitions(doge_tests PRIVATE DOGE_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    add_test(NAME doge_tests COMMAND doge_tests)
+endif()

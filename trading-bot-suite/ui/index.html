@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Suite Kalshi Crypto Bot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app" aria-live="polite">
+    <header class="terminal-header" data-drag-region>
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="brand-copy">
+          <p class="eyebrow">CAUSAL EXECUTION ENGINE</p>
+          <h1 id="bot-name">LOADING PROFILE</h1>
+          <p id="profile-line" class="microcopy">Connecting to the Rust-owned session…</p>
+        </div>
+      </div>
+
+      <div class="header-market">
+        <span class="label" id="header-reference-label">SETTLEMENT REFERENCE</span>
+        <strong id="header-reference" class="headline-number mono">—</strong>
+        <span class="microcopy" id="header-market-caption">AWAITING LIVE TELEMETRY</span>
+      </div>
+
+      <div class="header-facts">
+        <div><span>ASSET</span><strong id="asset-label" class="mono">—</strong></div>
+        <div><span>ENVIRONMENT</span><strong id="environment-label" class="mono">—</strong></div>
+        <div><span>WINDOW</span><strong id="header-close" class="mono">—</strong></div>
+      </div>
+
+      <div class="power-block">
+        <span id="runtime" class="status-badge">BOOTING</span>
+        <button id="toggle" class="power-toggle" type="button" aria-pressed="false" disabled>
+          <i aria-hidden="true"></i><span>OFF</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="command-rail" aria-label="Runtime authority">
+      <div class="rail-state">
+        <span id="engine-dot" class="pulse-dot" aria-hidden="true"></span>
+        <span>ENGINE</span><strong id="rail-engine" class="mono">CONNECTING</strong>
+        <span class="rail-separator">/</span>
+        <span>LIVE WRITE</span><strong id="rail-write" class="mono denied">DENIED</strong>
+      </div>
+      <div class="rail-controls">
+        <p id="readiness">Checking live readiness.</p>
+        <button id="shutdown" class="shutdown-control" type="button">SAFE STOP</button>
+      </div>
+    </section>
+
+    <nav class="workspace-tabs" role="tablist" aria-label="Bot workspaces">
+      <button class="workspace-tab is-active" id="tab-market" type="button" role="tab" aria-selected="true" aria-controls="workspace-market" data-workspace="market">MARKET</button>
+      <button class="workspace-tab" id="tab-trade" type="button" role="tab" aria-selected="false" aria-controls="workspace-trade" data-workspace="trade">TRADE</button>
+      <button class="workspace-tab" id="tab-signals" type="button" role="tab" aria-selected="false" aria-controls="workspace-signals" data-workspace="signals">SIGNALS</button>
+      <button class="workspace-tab" id="tab-math" type="button" role="tab" aria-selected="false" aria-controls="workspace-math" data-workspace="math">MATH</button>
+      <button class="workspace-tab" id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="workspace-data" data-workspace="data">DATA</button>
+      <button class="workspace-tab" id="tab-evidence" type="button" role="tab" aria-selected="false" aria-controls="workspace-evidence" data-workspace="evidence">EVIDENCE</button>
+    </nav>
+
+    <main class="workspace workspace-panel is-active" id="workspace-market" role="tabpanel" aria-labelledby="tab-market">
+      <section class="dashboard-grid">
+        <article class="panel chart-panel span-8">
+          <div class="panel-head">
+            <div><p class="kicker">LIVE DISPLAY SAMPLER</p><h2 id="reference-chart-title">SETTLEMENT REFERENCE</h2></div>
+            <span id="reference-authority" class="state-chip mono">AWAITING</span>
+          </div>
+          <div class="chart-lockup">
+            <div><span>LAST</span><strong id="reference" class="chart-value mono">—</strong></div>
+            <div><span>WINDOW AVG</span><strong id="window-average" class="mono">—</strong></div>
+            <div><span>OFFICIAL SECONDS</span><strong id="window-count" class="mono">—</strong></div>
+          </div>
+          <div class="chart-frame">
+            <canvas id="reference-chart" role="img" aria-label="Recent settlement reference observations"></canvas>
+            <div class="chart-empty" id="reference-chart-empty">AWAITING LIVE REFERENCE</div>
+          </div>
+          <div class="chart-footer"><span>BOUNDED TO 240 DISPLAY SAMPLES</span><span>ENGINE TIMING NEVER WAITS ON THIS CHART</span></div>
+        </article>
+
+        <article class="panel contract-panel span-4">
+          <div class="panel-head">
+            <div><p class="kicker">ACTIVE KALSHI CONTRACT</p><h2>MARKET STATE</h2></div>
+            <span id="book-state" class="state-chip mono">NO BOOK</span>
+          </div>
+          <div class="contract-lockup">
+            <span class="label">CONTRACT TICKER</span>
+            <strong id="ticker" class="contract-ticker mono">DISCOVERING</strong>
+          </div>
+          <div class="contract-grid">
+            <div><span>CLOSE</span><strong id="close" class="mono">—</strong></div>
+            <div><span>STRIKE</span><strong id="strike" class="mono">—</strong></div>
+            <div><span>EQUALITY</span><strong id="equality-rule" class="mono">—</strong></div>
+            <div><span>BOOK SEQ</span><strong id="book-version" class="mono">—</strong></div>
+            <div><span>MARKET CLOCK</span><strong id="market-clock" class="mono">—</strong></div>
+            <div><span>CAUSAL CUT</span><strong id="causal-cut" class="mono">—</strong></div>
+          </div>
+          <div class="probability-lockup">
+            <span>YES MID</span><strong id="yes-mid" class="probability mono">—</strong>
+          </div>
+          <div class="quote-strip">
+            <div><span>YES BID</span><strong id="yes-bid" class="mono">—</strong></div>
+            <div><span>YES ASK</span><strong id="yes-ask" class="mono">—</strong></div>
+            <div><span>BID DEPTH</span><strong id="yes-bid-quantity" class="mono">—</strong></div>
+            <div><span>ASK DEPTH</span><strong id="yes-ask-quantity" class="mono">—</strong></div>
+          </div>
+        </article>
+
+        <article class="panel probability-panel span-12">
+          <div class="panel-head"><div><p class="kicker">EXECUTABLE BOOK</p><h2>KALSHI YES PROBABILITY</h2></div><span class="mono">%</span></div>
+          <div class="chart-frame compact">
+            <canvas id="probability-chart" role="img" aria-label="Recent executable YES midpoint"></canvas>
+            <div class="chart-empty" id="probability-chart-empty">AWAITING SYNCHRONIZED BOOK</div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-panel" id="workspace-trade" role="tabpanel" aria-labelledby="tab-trade" hidden>
+      <section class="dashboard-grid">
+        <article class="panel lifecycle-panel span-5">
+          <div class="panel-head"><div><p class="kicker">RUST-OWNED AUTHORITY</p><h2>LIFECYCLE / READINESS</h2></div><span id="trade-runtime" class="state-chip mono">BOOTING</span></div>
+          <div class="lifecycle-list">
+            <div><span>PUBLIC SOURCES</span><strong id="source-status" class="mono">WAITING</strong></div>
+            <div><span>PRIVATE ACCOUNT</span><strong id="private-status" class="mono">WAITING</strong></div>
+            <div><span>ENABLE ELIGIBILITY</span><strong id="enable-status" class="mono">BLOCKED</strong></div>
+            <div><span>FOREIGN POSITION</span><strong id="conflict-status" class="mono">CLEAR</strong></div>
+            <div><span>OWNERSHIP AMBIGUITY</span><strong id="ambiguity-status" class="mono">NONE</strong></div>
+            <div><span>ROLLOVER RECOVERY</span><strong id="rollover-status" class="mono">CLEAR</strong></div>
+            <div><span>CONTRACT GENERATION</span><strong id="contract-generation" class="mono">G1</strong></div>
+            <div><span>ACTUAL LIFECYCLE</span><strong id="owned-lifecycle-kind" class="mono">FLAT</strong></div>
+            <div><span>ACTUAL LIFECYCLE ID</span><strong id="owned-lifecycle-id" class="mono">—</strong></div>
+            <div><span id="owned-deadline-label">ACTUAL LIFECYCLE DEADLINE</span><strong id="owned-lifecycle-deadline" class="mono">—</strong></div>
+          </div>
+          <p class="panel-note" id="trade-readiness">Trading starts Off.</p>
+        </article>
+
+        <article class="panel funds-panel span-3">
+          <div class="panel-head"><div><p class="kicker">CALIBRATION / NOT A CEILING</p><h2>ORDER ALLOCATION</h2></div><span id="quantity-chip" class="state-chip mono">Q —</span></div>
+          <div class="funds-control">
+            <label for="allocation-mode">ALLOCATION MODE</label>
+            <select id="allocation-mode"><option value="fixed">FIXED DOLLARS</option><option value="percent">PERCENT AVAILABLE</option></select>
+            <label for="funds-input">CALIBRATION VALUE</label>
+            <div class="funds-row"><span id="allocation-prefix">$</span><input id="funds-input" type="number" inputmode="decimal" min="0.000001" step="any" value="0.10" aria-describedby="funds-help minimum-debit"><span id="allocation-suffix"></span></div>
+            <label for="quantity-rounding">QUANTITY ROUNDING</label>
+            <select id="quantity-rounding"><option value="down">DOWN</option><option value="nearest" selected>NEAREST</option><option value="up">UP</option></select>
+            <p id="funds-help">The selected outcome and price are chosen first. Calibration maps to the venue increment; any overage is shown below.</p>
+          </div>
+          <div class="allocation-results">
+            <div><span>EFFECTIVE TARGET</span><strong id="effective-allocation" class="mono">—</strong></div>
+            <div><span>NOTIONAL</span><strong id="computed-notional" class="mono">—</strong></div>
+            <div><span>ENTRY FEE</span><strong id="computed-fee" class="mono">—</strong></div>
+            <div><span>BALANCE DEBIT</span><strong id="computed-debit" class="mono">—</strong></div>
+            <div><span>CALIBRATION OVERAGE</span><strong id="allocation-overage" class="mono">—</strong></div>
+            <div><span>VENUE FRACTIONAL</span><strong id="fractional-capability" class="mono">—</strong></div>
+          </div>
+          <p id="minimum-debit" class="panel-callout">Waiting for a selected executable side.</p>
+        </article>
+
+        <article class="panel account-panel span-4">
+          <div class="panel-head"><div><p class="kicker">AUTHENTICATED EXCHANGE TRUTH</p><h2>CAPITAL / POSITION</h2></div><span id="account-freshness" class="state-chip mono">WAITING</span></div>
+          <div class="balance-block"><span>AVAILABLE BALANCE</span><strong id="balance" class="mono">—</strong></div>
+          <div class="account-grid">
+            <div><span>PORTFOLIO VALUE</span><strong id="portfolio-value" class="mono">—</strong></div>
+            <div><span>LAST FILL</span><strong id="last-fill" class="mono">—</strong></div>
+            <div><span>YES POSITION</span><strong id="yes-position" class="mono">0.00</strong></div>
+            <div><span>NO POSITION</span><strong id="no-position" class="mono">0.00</strong></div>
+          </div>
+        </article>
+
+        <article class="panel orders-panel span-12">
+          <div class="panel-head"><div><p class="kicker">BOT-OWNED ONLY</p><h2>OPEN / UNRESOLVED ORDERS</h2></div><span id="orders" class="state-chip mono">0 ORDERS</span></div>
+          <div id="order-list" class="order-list"><p class="empty-row">No bot-owned orders.</p></div>
+        </article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-panel" id="workspace-signals" role="tabpanel" aria-labelledby="tab-signals" hidden>
+      <section class="dashboard-grid">
+        <article class="panel strategy-panel span-8">
+          <div class="panel-head"><div><p class="kicker">LATEST CAUSAL EVALUATION</p><h2>STRATEGY SIGNAL</h2></div><span id="signal-freshness" class="state-chip mono">AWAITING</span></div>
+          <div class="signal-body">
+            <div class="signal-lockup"><span>DESIRED SIDE</span><strong id="side" class="signal mono">FLAT</strong></div>
+            <div class="signal-metrics">
+              <div><span>STRENGTH</span><strong id="strength" class="mono">—</strong></div>
+              <div><span>GROSS EDGE</span><strong id="edge" class="mono">—</strong></div>
+              <div><span>EXPECTED NET</span><strong id="net" class="mono">—</strong></div>
+            </div>
+          </div>
+          <div class="reason-block"><span>MODEL EXPLANATION</span><p id="reason">Waiting for causal sources.</p></div>
+        </article>
+
+        <article class="panel decision-panel span-4">
+          <div class="panel-head"><div><p class="kicker">EXECUTION CANDIDATE</p><h2>DECISION ENVELOPE</h2></div><span id="decision-version" class="state-chip mono">V0</span></div>
+          <div class="metric-stack">
+            <div><span>PREFERRED PRICE</span><strong id="preferred-price" class="mono">—</strong></div>
+            <div><span>QUANTITY</span><strong id="computed-quantity" class="mono">—</strong></div>
+            <div><span id="decision-horizon-label">HORIZON</span><strong id="decision-horizon" class="mono">—</strong></div>
+            <div><span>LIFECYCLE</span><strong id="lifecycle-kind" class="mono">FLAT</strong></div>
+            <div><span>EXIT BASIS</span><strong id="lifecycle-basis" class="mono">—</strong></div>
+            <div><span>ENTRY AVERAGE</span><strong id="entry-average" class="mono">—</strong></div>
+            <div><span id="exit-value-label">PREDICTED EXIT BID / VALUE</span><strong id="predicted-exit" class="mono">—</strong></div>
+            <div><span>ENTRY FEE</span><strong id="entry-fee" class="mono">—</strong></div>
+            <div><span>ENTRY BALANCE ROUNDING</span><strong id="entry-balance-rounding" class="mono">—</strong></div>
+            <div><span>EXIT FEE</span><strong id="exit-fee" class="mono">—</strong></div>
+            <div><span>EXIT BALANCE ROUNDING</span><strong id="exit-balance-rounding" class="mono">—</strong></div>
+            <div><span>QUANTITY-SCALED UNCERTAINTY</span><strong id="uncertainty-cost" class="mono">—</strong></div>
+            <div><span>ECONOMIC MARGIN</span><strong id="economic-margin" class="mono">—</strong></div>
+            <div><span id="lifecycle-deadline-label">LIFECYCLE DEADLINE</span><strong id="lifecycle-deadline" class="mono">—</strong></div>
+            <div><span>CANDIDATE ID</span><strong id="candidate-id" class="mono">—</strong></div>
+            <div><span>EVALUATOR P99</span><strong id="p99" class="mono">—</strong></div>
+          </div>
+        </article>
+
+        <article class="panel explanation-panel span-12">
+          <div class="panel-head"><div><p class="kicker">INTERPRETATION BOUNDARY</p><h2>WHAT THE SIGNAL MEANS</h2></div></div>
+          <p class="long-note">The strategy proposes a target only from receive-ordered source state. The execution owner independently applies live depth, exact fee and debit rounding, available funds, order increment, ownership, freshness, and private-account gates before any mutation can occur.</p>
+        </article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-panel" id="workspace-math" role="tabpanel" aria-labelledby="tab-math" hidden>
+      <section class="dashboard-grid">
+        <article class="panel mechanism-panel span-7">
+          <div class="panel-head"><div><p class="kicker">PROFILE-SPECIFIC CORE</p><h2 id="mechanism-name">CAUSAL MECHANISM</h2></div><span id="mechanism-profile" class="state-chip mono">—</span></div>
+          <div class="equation-block"><span>MODEL FORM</span><strong id="mechanism-form" class="mono">—</strong></div>
+          <p id="mechanism-description" class="long-note">Waiting for profile identity.</p>
+        </article>
+
+        <article class="panel economics-panel span-5">
+          <div class="panel-head"><div><p class="kicker">EXACT EXECUTION ECONOMICS</p><h2>CURRENT GATE</h2></div></div>
+          <div class="metric-stack">
+            <div><span>REQUESTED FUNDS</span><strong id="math-funds" class="mono">—</strong></div>
+            <div><span>MINIMUM DEBIT</span><strong id="math-minimum" class="mono">—</strong></div>
+            <div><span>LIVE INCREMENT</span><strong id="quantity-step" class="mono">—</strong></div>
+            <div><span>EXPECTED NET</span><strong id="math-net" class="mono">—</strong></div>
+          </div>
+        </article>
+
+        <article class="panel invariants-panel span-12">
+          <div class="panel-head"><div><p class="kicker">NON-NEGOTIABLE MODEL CONTRACT</p><h2>CAUSAL / ECONOMIC INVARIANTS</h2></div></div>
+          <div class="invariant-grid">
+            <div><b>RECEIVE ORDER</b><span>Versions advance only when a source publishes new data.</span></div>
+            <div><b>NO FLOW REPLAY</b><span>Transport heartbeats refresh liveness without replaying signed flow.</span></div>
+            <div><b>EXECUTABLE PRICES</b><span>Entry uses asks; held inventory and exits use bids.</span></div>
+            <div><b>EXACT SIZING</b><span>Whole-cent debit, fees, depth, and contract increment are enforced.</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-panel" id="workspace-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <section class="dashboard-grid">
+        <article class="panel source-panel span-8">
+          <div class="panel-head"><div><p class="kicker">LIVE INPUT LINEAGE</p><h2>TRACKED SOURCE STATE</h2></div><span id="source-count" class="state-chip mono">0 SOURCES</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>SOURCE</th><th>STATUS</th><th>AGE</th><th>DATA VERSION</th></tr></thead><tbody id="source-table"><tr><td colspan="4">Waiting for sources.</td></tr></tbody></table>
+          </div>
+        </article>
+
+        <article class="panel counters-panel span-4">
+          <div class="panel-head"><div><p class="kicker">BOUNDED PROJECTION</p><h2>RUNTIME COUNTERS</h2></div></div>
+          <div class="metric-stack">
+            <div><span>CAUSAL STATE</span><strong id="state-version" class="mono">—</strong></div>
+            <div><span>KALSHI BOOK</span><strong id="data-book-version" class="mono">—</strong></div>
+            <div><span>DECISION AGE</span><strong id="decision-age" class="mono">—</strong></div>
+            <div><span>EVALUATOR P99</span><strong id="data-p99" class="mono">—</strong></div>
+          </div>
+        </article>
+
+        <article class="panel data-note span-12"><p class="long-note">This page renders the latest Rust snapshot. It does not open market sockets, compute alpha, record raw feeds, or send orders from JavaScript.</p></article>
+      </section>
+    </main>
+
+    <main class="workspace workspace-panel" id="workspace-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+      <section class="dashboard-grid">
+        <article class="panel operations-panel span-8">
+          <div class="panel-head"><div><p class="kicker">BOUNDED OPERATIONAL RECORD</p><h2>RUNTIME EVENTS</h2></div><span class="mono event-count" id="event-count">0 EVENTS</span></div>
+          <p id="fault" class="fault" hidden></p>
+          <ul id="events" class="events"><li>Waiting for runtime snapshot.</li></ul>
+        </article>
+
+        <article class="panel safety-panel span-4">
+          <div class="panel-head"><div><p class="kicker">VISIBLE SAFETY STATE</p><h2>CONTROL EVIDENCE</h2></div></div>
+          <div class="metric-stack">
+            <div><span>LAUNCH DEFAULT</span><strong class="mono">OFF</strong></div>
+            <div><span>ACCOUNT WRITER</span><strong class="mono">SINGLE OWNER</strong></div>
+            <div><span>PUBLIC INPUTS</span><strong id="evidence-sources" class="mono">WAITING</strong></div>
+            <div><span>PRIVATE TRUTH</span><strong id="evidence-private" class="mono">WAITING</strong></div>
+            <div><span>RESTART CONTINUITY</span><strong id="evidence-continuity" class="mono">READY</strong></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="terminal-footer">
+      <span>RECEIVE-ORDERED CAUSAL STATE</span><span>EXACT EXCHANGE FIXED-POINT</span><span>ONE ACCOUNT WRITER</span><span>LAUNCH DEFAULTS OFF</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

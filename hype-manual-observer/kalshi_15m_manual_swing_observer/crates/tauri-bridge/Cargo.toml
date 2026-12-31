@@ -1,0 +1,9 @@
+[package]
+name = "tauri-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+observer-domain = { path = "../observer-domain" }
+serde.workspace = true

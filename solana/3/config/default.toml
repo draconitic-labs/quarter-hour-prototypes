@@ -1,0 +1,56 @@
+# Research and replay defaults only. Live operation must supply current market,
+# tick, fee, quantity, credential, and position-reconciliation values explicitly.
+
+[engine]
+market_ticker = "KXSOL_RESEARCH_PLACEHOLDER"
+execution_mode = "paper"
+max_position = 10.0
+minimum_expression = 0.0
+fee_rate = 0.0
+paper_slippage = 0.001
+
+[odds]
+enabled = true
+max_predicted_odds_move = 0.28
+edge_scale = 0.025
+strategy_weight = 0.78
+leader_weight = 0.92
+reversal_weight = 0.32
+residual_decay = 0.90
+kalshi_catchup_gain = 0.82
+extra_execution_cost = 0.0
+future_quantity_specific_bid_surface_preferred = true
+flat_requires_nonpositive_best_executable_edge = true
+
+[reconciliation]
+position_witness_required_for_live = true
+terminal_order_resets_projection = true
+execution_events_update_alpha_state = false
+sell_before_opposite_buy = true
+reexpress_failed_close = true
+
+[recording]
+raw_wal_dir = "run/wal/raw"
+semantic_wal_dir = "run/wal/semantic"
+engine_wal = "run/engine.wal"
+intent_wal = "run/intents.wal"
+fsync_policy = "batch"
+
+[causality]
+replay_order = "receive"
+allow_teacher_in_live = false
+allow_centered_filters = false
+archive_required_at_startup = false
+archive_may_write_production_config = false
+
+[health]
+global_source_health_veto = false
+confidence_veto = false
+lane_local_degradation = true
+
+[live]
+enabled = false
+credential_source = "operator-supplied"
+market_ticker_source = "operator-supplied"
+fee_schedule_source = "operator-supplied"
+position_witness_source = "authenticated-exchange"

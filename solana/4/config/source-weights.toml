@@ -1,0 +1,15 @@
+# Local evidence weights. Zero disables one lane only; it does not disable the engine.
+[native]
+weight = 1.0
+
+[cex]
+weight = 1.0
+
+[benchmark]
+weight = 1.0
+
+[oracle]
+weight = 1.0
+
+[kalshi]
+weight = 1.0

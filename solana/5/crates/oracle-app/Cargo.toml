@@ -1,0 +1,10 @@
+[package]
+name = "oracle-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+oracle-core = { path = "../oracle-core" }
+oracle-strategy = { path = "../oracle-strategy" }

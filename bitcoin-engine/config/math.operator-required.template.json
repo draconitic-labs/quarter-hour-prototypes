@@ -1,0 +1,260 @@
+{
+  "model_version": "OPERATOR_REQUIRED_FORWARD_CALIBRATED_MODEL_VERSION",
+  "artifact": {
+    "artifact_id": "OPERATOR_REQUIRED_ARTIFACT_ID",
+    "feature_schema": "flagship-features-v3",
+    "calibration_method": "OPERATOR_REQUIRED_structural-uncalibrated_OR_replay-fit-v1",
+    "trained_through_ns": "OPERATOR_REQUIRED_I64_ZERO_IF_STRUCTURAL",
+    "valid_until_ns": "OPERATOR_REQUIRED_I64_OR_NULL",
+    "source_data_sha256": "OPERATOR_REQUIRED_SHA256_OR_EMPTY_IF_STRUCTURAL",
+    "entry_calibration": null
+  },
+  "methodology": {
+    "methodology_version": "OPERATOR_REQUIRED_VERSION",
+    "retrieval_lag_ns": "OPERATOR_REQUIRED_I64",
+    "erroneous_deviation": "OPERATOR_REQUIRED_FINITE_F64",
+    "reinstatement_deviation": "OPERATOR_REQUIRED_FINITE_F64",
+    "deviation_from_mid": "OPERATOR_REQUIRED_FINITE_F64",
+    "cap_levels": "OPERATOR_REQUIRED_USIZE",
+    "cap_price_window": "OPERATOR_REQUIRED_FINITE_F64",
+    "cap_trim_fraction": "OPERATOR_REQUIRED_F64_IN_0_1",
+    "cap_sigma_multiplier": "OPERATOR_REQUIRED_FINITE_F64",
+    "decay_depth_fraction": "OPERATOR_REQUIRED_F64_IN_0_1"
+  },
+  "spacing": {
+    "model": "calibrated_ensemble",
+    "candidate_family": "OPERATOR_REQUIRED_FAMILY",
+    "posterior_weights": ["OPERATOR_REQUIRED_ONE_F64_PER_SPACING_HYPOTHESIS"],
+    "fitted_through_sequence": "OPERATOR_REQUIRED_U64",
+    "validation_window_ns": "OPERATOR_REQUIRED_I64",
+    "uncertainty": "OPERATOR_REQUIRED_NONNEGATIVE_F64"
+  },
+  "spacing_hypotheses": ["OPERATOR_REQUIRED_FINITE_F64"],
+  "ensemble_learning_rate": "OPERATOR_REQUIRED_F64",
+  "ensemble_online_learning": "OPERATOR_REQUIRED_BOOL",
+  "constituent_manifest_id": "OPERATOR_REQUIRED_MANIFEST_ID",
+  "pair_manifest_id": "OPERATOR_REQUIRED_MANIFEST_ID",
+  "official_jet": {
+    "order": "OPERATOR_REQUIRED_USIZE",
+    "span_ns": "OPERATOR_REQUIRED_I64",
+    "half_life_ns": "OPERATOR_REQUIRED_I64",
+    "ridge": "OPERATOR_REQUIRED_POSITIVE_F64",
+    "minimum_samples": "OPERATOR_REQUIRED_USIZE",
+    "huber_delta": "OPERATOR_REQUIRED_POSITIVE_F64_OR_NULL"
+  },
+  "fair_jet": {
+    "order": "OPERATOR_REQUIRED_USIZE",
+    "span_ns": "OPERATOR_REQUIRED_I64",
+    "half_life_ns": "OPERATOR_REQUIRED_I64",
+    "ridge": "OPERATOR_REQUIRED_POSITIVE_F64",
+    "minimum_samples": "OPERATOR_REQUIRED_USIZE",
+    "huber_delta": "OPERATOR_REQUIRED_POSITIVE_F64_OR_NULL"
+  },
+  "market_jet": {
+    "order": "OPERATOR_REQUIRED_USIZE",
+    "span_ns": "OPERATOR_REQUIRED_I64",
+    "half_life_ns": "OPERATOR_REQUIRED_I64",
+    "ridge": "OPERATOR_REQUIRED_POSITIVE_F64",
+    "minimum_samples": "OPERATOR_REQUIRED_USIZE",
+    "huber_delta": "OPERATOR_REQUIRED_POSITIVE_F64_OR_NULL"
+  },
+  "latent": {
+    "reversion_per_second": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+    "quote_gain": "OPERATOR_REQUIRED_F64_IN_0_1"
+  },
+  "kernel": {
+    "lags": "OPERATOR_REQUIRED_USIZE",
+    "step": "OPERATOR_REQUIRED_F64_IN_0_2",
+    "regularization": "OPERATOR_REQUIRED_POSITIVE_F64"
+  },
+  "kernel_step_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+  "bands": [
+    {
+      "angular_frequency": "OPERATOR_REQUIRED_FINITE_F64",
+      "decay": "OPERATOR_REQUIRED_FINITE_F64",
+      "smoothing": "OPERATOR_REQUIRED_FINITE_F64"
+    }
+  ],
+  "minimum_coherence": "OPERATOR_REQUIRED_F64_IN_0_1",
+  "minimum_band_samples": "OPERATOR_REQUIRED_U64",
+  "area_half_life_steps": "OPERATOR_REQUIRED_POSITIVE_F64",
+  "turning": {
+    "profit": {
+      "intercept": "OPERATOR_REQUIRED_FORWARD_FIT_F64",
+      "coefficients": ["OPERATOR_REQUIRED_17_FORWARD_FIT_F64_VALUES"],
+      "maximum_intensity": "OPERATOR_REQUIRED_POSITIVE_F64"
+    },
+    "adverse": {
+      "intercept": "OPERATOR_REQUIRED_FORWARD_FIT_F64",
+      "coefficients": ["OPERATOR_REQUIRED_17_FORWARD_FIT_F64_VALUES"],
+      "maximum_intensity": "OPERATOR_REQUIRED_POSITIVE_F64"
+    },
+    "driver_break": {
+      "intercept": "OPERATOR_REQUIRED_FORWARD_FIT_F64",
+      "coefficients": ["OPERATOR_REQUIRED_17_FORWARD_FIT_F64_VALUES"],
+      "maximum_intensity": "OPERATOR_REQUIRED_POSITIVE_F64"
+    },
+    "quote_loss": {
+      "intercept": "OPERATOR_REQUIRED_FORWARD_FIT_F64",
+      "coefficients": ["OPERATOR_REQUIRED_17_FORWARD_FIT_F64_VALUES"],
+      "maximum_intensity": "OPERATOR_REQUIRED_POSITIVE_F64"
+    }
+  },
+  "explanation": {
+    "scores": [
+      "OPERATOR_REQUIRED_11_SCORE_OBJECTS_ONE_PER_EXPLANATION_IN_ORDER",
+      "each object: { intercept: F64, coefficients: [21 F64 values] }",
+      "order: genuine, driver_fade, single_venue_artifact, already_incorporated,",
+      "liquidity_vacuum, toxic_quote, cascade_continuation, pin_noise,",
+      "source_degradation, inventory_shock, repeated_failed_convergence"
+    ]
+  },
+  "explanation_floor": "OPERATOR_REQUIRED_F64_IN_0_1",
+  "explanation_cap": "OPERATOR_REQUIRED_F64_AT_LEAST_1",
+  "book_hawkes": {
+    "background": "OPERATOR_REQUIRED_NONNEGATIVE_F64_PER_SECOND",
+    "excitation_gain": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+    "decay": "OPERATOR_REQUIRED_POSITIVE_F64_ABOVE_GAIN"
+  },
+  "benchmark_hawkes": {
+    "background": "OPERATOR_REQUIRED_NONNEGATIVE_F64_PER_SECOND",
+    "excitation_gain": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+    "decay": "OPERATOR_REQUIRED_POSITIVE_F64_ABOVE_GAIN"
+  },
+  "benchmark_innovation_threshold": "OPERATOR_REQUIRED_NONNEGATIVE_F64_LEVEL_UNITS",
+  "impulse_log_odds_threshold": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+  "envelope": {
+    "model": "OPERATOR_REQUIRED_MODEL",
+    "maximum_age_ns": "OPERATOR_REQUIRED_I64",
+    "minimum_effective_sample_size": "OPERATOR_REQUIRED_POSITIVE_F64",
+    "maximum_condition_proxy": "OPERATOR_REQUIRED_POSITIVE_F64",
+    "bounds": [
+      {
+        "feature": "OPERATOR_REQUIRED_FEATURE",
+        "minimum": "OPERATOR_REQUIRED_FORWARD_FIT_F64",
+        "maximum": "OPERATOR_REQUIRED_FORWARD_FIT_F64"
+      }
+    ],
+    "recovery_passes": "OPERATOR_REQUIRED_NONZERO_U32",
+    "exclude_after_failures": "OPERATOR_REQUIRED_NONZERO_U32",
+    "degraded_uncertainty_multiplier": "OPERATOR_REQUIRED_F64_AT_LEAST_1"
+  },
+  "lane_window": "OPERATOR_REQUIRED_USIZE",
+  "horizons_ns": ["OPERATOR_REQUIRED_POSITIVE_I64"],
+  "quantities": ["OPERATOR_REQUIRED_COUNT_MICROS_ON_RUNTIME_GRID"],
+  "impulse_window_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+  "costs": {
+    "entry_fee_micros": 0,
+    "exit_fee_micros": 0,
+    "slippage_micros": "OPERATOR_REQUIRED_CALIBRATED_I64",
+    "latency_reserve_micros": "OPERATOR_REQUIRED_CALIBRATED_I64"
+  },
+  "expected_shortfall_alpha_ppm": "OPERATOR_REQUIRED_U32_STRICTLY_INSIDE_0_1000000",
+  "signal_validity_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+  "volatility_per_root_second": "OPERATOR_REQUIRED_POSITIVE_F64_LEVEL_UNITS",
+  "dynamics": {
+    "variance_half_life_ns": 60000000000,
+    "minimum_spacing_ns": 100000000,
+    "sigma_band_ratio": 3.0,
+    "minimum_samples": 32
+  },
+  "sequential": {
+    "alpha": 0.05,
+    "beta": 0.05,
+    "reference_horizon_ns": 60000000000,
+    "theta_cap_ratio": 10.0
+  },
+  "latency_reserve_seconds": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+  "adverse_excursion_micros": "OPERATOR_REQUIRED_NONNEGATIVE_I64_FLOOR",
+  "adverse_sigma_multiplier": "OPERATOR_REQUIRED_NONNEGATIVE_F64_SIGMAS_PER_HORIZON",
+  "family_reliability": {
+    "settlement_fair": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT",
+    "dual_momentum": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT",
+    "timing_transport": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT",
+    "extremum": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT",
+    "public_trade_flow": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"
+  },
+  "continuation_risk_lambda": "OPERATOR_REQUIRED_NONNEGATIVE_F64_SD_UNITS",
+  "favorable_barrier_offset_micros": "OPERATOR_REQUIRED_POSITIVE_I64_ABOVE_ENTRY_ASK",
+  "thesis": {
+    "confirmations_required": "OPERATOR_REQUIRED_NONZERO_U32",
+    "decay_retracement_sigma": "OPERATOR_REQUIRED_POSITIVE_F64",
+    "break_retracement_sigma": "OPERATOR_REQUIRED_POSITIVE_F64_ABOVE_DECAY",
+    "opposing_mass_threshold": "OPERATOR_REQUIRED_F64_IN_0_1",
+    "maximum_drift_projection_log_odds": "OPERATOR_REQUIRED_NONNEGATIVE_F64_ZERO_DISABLES"
+  },
+  "uncertainty": {
+    "feed": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+    "retrieval": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+    "pair": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+    "active_set": "OPERATOR_REQUIRED_NONNEGATIVE_F64",
+    "forecast": "OPERATOR_REQUIRED_NONNEGATIVE_F64"
+  },
+  "log_odds_variance_floor": "OPERATOR_REQUIRED_POSITIVE_F64",
+  "alignment_initial_bias_levels": "OPERATOR_REQUIRED_FINITE_F64_OR_NULL",
+  "alignment_initial_residual_variance_levels": "OPERATOR_REQUIRED_NONNEGATIVE_F64_OR_NULL",
+  "alignment_smoothing": "OPERATOR_REQUIRED_F64_IN_0_1",
+  "fidelity_minimum_observations": "OPERATOR_REQUIRED_U64",
+  "fidelity_tolerance_levels": "OPERATOR_REQUIRED_POSITIVE_F64_LEVEL_UNITS",
+  "microstructure_smoothing": "OPERATOR_REQUIRED_F64_IN_0_1",
+  "quote_maximum_age_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+  "benchmark_maximum_age_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+  "leader": {
+    "drift_weight": "OPERATOR_REQUIRED_NONNEGATIVE_F64_FITTED_FROM_CAPTURE_OR_SET_LEADER_TO_NULL",
+    "maximum_age_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+    "jet": {
+      "order": "OPERATOR_REQUIRED_USIZE",
+      "span_ns": "OPERATOR_REQUIRED_I64",
+      "half_life_ns": "OPERATOR_REQUIRED_I64",
+      "ridge": "OPERATOR_REQUIRED_POSITIVE_F64",
+      "minimum_samples": "OPERATOR_REQUIRED_USIZE",
+      "huber_delta": "OPERATOR_REQUIRED_POSITIVE_F64_OR_NULL"
+    },
+    "sources": {
+      "pyth-pro-btcusd": {"correlation_tag": "pyth", "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_FITTED_FROM_CAPTURE"},
+      "alltick-trial-btcusdt": {"correlation_tag": "aggregator:alltick", "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_FITTED_FROM_CAPTURE"},
+      "binance-us-spot-btcusdt": {"correlation_tag": "binance-us", "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_FITTED_FROM_CAPTURE"},
+      "gemini-spot-book-ticker": {"correlation_tag": "gemini", "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_FITTED_FROM_CAPTURE"}
+    },
+    "basis_smoothing": "OPERATOR_REQUIRED_F64_IN_OPEN_0_1_FITTED_FROM_CAPTURE",
+    "basis_variance_floor_levels2": "OPERATOR_REQUIRED_POSITIVE_F64_FITTED_FROM_CAPTURE"
+  },
+  "predicted_official": null,
+  "prediction_market": {
+    "maximum_age_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+    "sources": {
+      "gemini-predictions-btc-public": {
+        "correlation_tag": "gemini",
+        "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_FITTED_FROM_CAPTURE"
+      }
+    }
+  },
+  "public_trade": {
+    "sources": {
+      "bitstamp-btcusd-trades": {"correlation_tag": "bitstamp", "directional": true, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"},
+      "coinbase-btcusd-trades": {"correlation_tag": "coinbase", "directional": true, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"},
+      "paxos-btcusd-trades": {"correlation_tag": "paxos", "directional": false, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"},
+      "kraken-btcusd-trades": {"correlation_tag": "kraken", "directional": true, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"},
+      "gemini-btcusd-trades": {"correlation_tag": "gemini", "directional": true, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"},
+      "bullish-btcusd-trades": {"correlation_tag": "bullish", "directional": true, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"},
+      "crypto-com-btcusd-trades": {"correlation_tag": "crypto-com", "directional": true, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"},
+      "lmax-digital-btcusd-trades": {"correlation_tag": "lmax-digital", "directional": false, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"},
+      "binance-us-btcusdt-trades": {"correlation_tag": "binance-us", "directional": true, "reliability": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"}
+    },
+    "feature_window_ns": "OPERATOR_REQUIRED_POSITIVE_I64_CALIBRATION_INPUT",
+    "maximum_age_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+    "minimum_directional_sources": "OPERATOR_REQUIRED_NONZERO_USIZE",
+    "minimum_correlation_groups": "OPERATOR_REQUIRED_NONZERO_USIZE",
+    "imbalance_coefficient": "OPERATOR_REQUIRED_FINITE_F64_CALIBRATION_INPUT",
+    "intensity_coefficient": "OPERATOR_REQUIRED_FINITE_F64_CALIBRATION_INPUT",
+    "acceleration_coefficient": "OPERATOR_REQUIRED_FINITE_F64_CALIBRATION_INPUT",
+    "sweep_coefficient": "OPERATOR_REQUIRED_FINITE_F64_CALIBRATION_INPUT",
+    "arrival_order_coefficient": "OPERATOR_REQUIRED_FINITE_F64_CALIBRATION_INPUT",
+    "forecast_variance_micros2": "OPERATOR_REQUIRED_POSITIVE_F64_CALIBRATION_INPUT"
+  },
+  "maker_fill_share": "OPERATOR_REQUIRED_F64_IN_0_1_CALIBRATION_INPUT",
+  "touch_churn_share": "OPERATOR_REQUIRED_F64_IN_CLOSED_0_1_CALIBRATION_INPUT",
+  "inventory_risk_aversion": "OPERATOR_REQUIRED_POSITIVE_F64_OR_NULL",
+  "convergence_window_ns": "OPERATOR_REQUIRED_POSITIVE_I64",
+  "convergence_epsilon": "OPERATOR_REQUIRED_POSITIVE_F64"
+}

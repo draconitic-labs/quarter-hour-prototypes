@@ -1,0 +1,26 @@
+[package]
+name = "observer-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+market-registry = { path = "../market-registry" }
+observer-domain = { path = "../observer-domain" }
+observer-state = { path = "../observer-state" }
+parking_lot.workspace = true
+recorder = { path = "../recorder" }
+replay = { path = "../replay" }
+rust_decimal.workspace = true
+selected-session = { path = "../selected-session" }
+serde.workspace = true
+serde_json.workspace = true
+signal-engine = { path = "../signal-engine" }
+source-adapters = { path = "../source-adapters" }
+time.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+toml.workspace = true
+tracing.workspace = true
+uuid.workspace = true
